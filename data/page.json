@@ -1,6 +1,30 @@
 {
   "pages": [
     {
+      "title": "PTIT Competency Assessments: Backend, DevOps & Applied AI",
+      "date-time": "2026-12-03",
+      "content": "Completed a series of hands-on engineering assessments at PTIT HCMC spanning Java backend & database architecture, DevOps workflows, frontend engineering, and Applied AI.",
+      "img": "../../assets/imgBlog/img1.png"
+    },
+    {
+      "title": "CipherNet — Next-Generation Student Platform",
+      "date-time": "2026-11-30",
+      "content": "A Java-powered platform built for next-generation university students, focusing on modular backend architecture, scalable services, and streamlined student collaboration.",
+      "img": "../../assets/imgBlog/image.png"
+    },
+    {
+      "title": "Smart Healthcare & Paint Business Systems",
+      "date-time": "2026-11-27",
+      "content": "Built full-stack domain applications including Smart Healthcare Platform and Paint Business System (TypeScript) to digitize service workflows, inventory, and operations.",
+      "img": "../../assets/imgBlog/img2.jpg"
+    },
+    {
+      "title": "Remote Desktop for Mobile & Automation Tools",
+      "date-time": "2026-01-21",
+      "content": "Cross-platform PC-to-mobile remote desktop solution and automated account management utilities with token verification and licensing workflows.",
+      "img": "../../assets/imgBlog/image.png"
+    },
+    {
       "title": "Learning Portal (Online Course System)",
       "date-time": "2025-12-19",
       "content": "A TypeScript-based Learning Portal featuring online payment integration, VIP account tiers, and an admin dashboard for managing revenue and cash flow.",
@@ -11,12 +35,6 @@
       "date-time": "2025-08-14",
       "content": "A TypeScript news reader and weather application that detects the user's current geolocation to deliver real-time local forecasts and headlines.",
       "img": "../../assets/imgBlog/img2.jpg"
-    },
-    {
-      "title": "Remote Desktop for Mobile & Automation Tools",
-      "date-time": "2026-01-21",
-      "content": "Cross-platform PC-to-mobile remote desktop solution and automated account management utilities with token verification and licensing workflows.",
-      "img": "../../assets/imgBlog/image.png"
     }
   ]
 }
