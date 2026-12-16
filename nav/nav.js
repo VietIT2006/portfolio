@@ -23,41 +23,40 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Winter loading overlay
+    // Minimal winter loading overlay
     const loader = document.createElement('div');
     loader.className = 'winter-loader';
     loader.innerHTML = `
-        <div class="winter-loader__ring">
-            <span class="winter-loader__flake">❄</span>
-        </div>
-        <div class="winter-loader__text">Loading Winter...</div>
-        <div class="winter-loader__bar">
-            <div class="winter-loader__progress"></div>
+        <div class="winter-loader__spinner">
+            <span class="winter-loader__dot"></span>
         </div>
     `;
     document.body.appendChild(loader);
 
     setTimeout(() => {
         loader.classList.add('is-hidden');
-        setTimeout(() => loader.remove(), 500);
-    }, 700);
+        setTimeout(() => loader.remove(), 400);
+    }, 450);
 
-    // Ambient falling snowflakes
+    // Subtle falling snow particles
     const snowContainer = document.createElement('div');
     snowContainer.className = 'winter-snow-container';
     document.body.appendChild(snowContainer);
 
-    const flakeSymbols = ['❄', '❅', '❆', '•'];
-    const flakeCount = 28;
+    const flakeCount = 32;
     for (let i = 0; i < flakeCount; i++) {
         const flake = document.createElement('span');
+        const size = 2 + Math.random() * 4;
         flake.className = 'snowflake';
-        flake.textContent = flakeSymbols[i % flakeSymbols.length];
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
         flake.style.left = `${Math.random() * 100}%`;
-        flake.style.fontSize = `${10 + Math.random() * 14}px`;
-        flake.style.opacity = `${0.25 + Math.random() * 0.55}`;
-        flake.style.animationDuration = `${6 + Math.random() * 8}s`;
-        flake.style.animationDelay = `${-Math.random() * 10}s`;
+        flake.style.opacity = `${0.2 + Math.random() * 0.5}`;
+        if (size > 4.5) {
+            flake.style.filter = 'blur(1px)';
+        }
+        flake.style.animationDuration = `${7 + Math.random() * 9}s`;
+        flake.style.animationDelay = `${-Math.random() * 12}s`;
         snowContainer.appendChild(flake);
     }
 });
