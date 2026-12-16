@@ -172,3 +172,125 @@ a {
         padding: 5px;
     }
 }
+
+/* Winter Loading Overlay */
+.winter-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: radial-gradient(circle at center, #0f1c2e 0%, #05080f 75%);
+    color: #e0f2fe;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.winter-loader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.winter-loader__ring {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: 3px solid rgba(125, 211, 252, 0.2);
+    border-top-color: #7dd3fc;
+    border-right-color: rgb(224, 103, 52);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: winterSpin 1.2s linear infinite;
+    box-shadow: 0 0 24px rgba(125, 211, 252, 0.25);
+}
+
+.winter-loader__flake {
+    font-size: 34px;
+    color: #bae6fd;
+    text-shadow: 0 0 12px rgba(186, 230, 253, 0.8);
+    animation: winterPulse 1.4s ease-in-out infinite;
+}
+
+.winter-loader__text {
+    font-family: monospace;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #bae6fd;
+}
+
+.winter-loader__bar {
+    width: 180px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(186, 230, 253, 0.15);
+    overflow: hidden;
+}
+
+.winter-loader__progress {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #7dd3fc, rgb(224, 103, 52));
+    animation: winterProgress 0.7s ease-out forwards;
+}
+
+@keyframes winterSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes winterPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.85;
+    }
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+@keyframes winterProgress {
+    from {
+        width: 0%;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+/* Ambient Falling Snowflakes */
+.winter-snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10%;
+    color: #e0f2fe;
+    user-select: none;
+    text-shadow: 0 0 6px rgba(186, 230, 253, 0.6);
+    animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(55vh) translateX(18px) rotate(180deg);
+    }
+    100% {
+        transform: translateY(115vh) translateX(-12px) rotate(360deg);
+    }
+}
