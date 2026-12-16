@@ -1,21 +1,21 @@
 {
   "pages": [
     {
-      "title": "Hệ thống bán khóa học online (Coruse System Online)",
+      "title": "Learning Portal (Online Course System)",
       "date-time": "2025-12-19",
-      "content": "Hệ thống Learning Portal...",
-      "img": "../../assets/imgBlog/img1.png" 
+      "content": "A TypeScript-based Learning Portal featuring online payment integration, VIP account tiers, and an admin dashboard for managing revenue and cash flow.",
+      "img": "../../assets/imgBlog/img1.png"
     },
     {
-      "title": "Hệ thống đọc báo và thời tiết...",
+      "title": "Weather & News Platform",
       "date-time": "2025-08-14",
-      "content": "...",
+      "content": "A TypeScript news reader and weather application that detects the user's current geolocation to deliver real-time local forecasts and headlines.",
       "img": "../../assets/imgBlog/img2.jpg"
     },
     {
-      "title": "Tool FB",
-      "date-time": "2026-1-21",
-      "content": "...",
+      "title": "Remote Desktop for Mobile & Automation Tools",
+      "date-time": "2026-01-21",
+      "content": "Cross-platform PC-to-mobile remote desktop solution and automated account management utilities with token verification and licensing workflows.",
       "img": "../../assets/imgBlog/image.png"
     }
   ]

@@ -1,6 +1,10 @@
 window.addEventListener("DOMContentLoaded", () => {
     const skillElement = document.getElementById("skill");
-    const messages = ["I am student", "Engineer Backend"];
+    const messages = [
+        "Full Stack Software Engineer",
+        "Software Engineering Student @ PTIT HCMC",
+        "Building Microservices, Mobile & SaaS Apps"
+    ];
     let index = 0;
 
     function typeMessage(text, callback) {
@@ -13,9 +17,9 @@ window.addEventListener("DOMContentLoaded", () => {
 
             if (charIndex === text.length) {
                 clearInterval(typing);
-                setTimeout(callback, 2000); // chờ 2s rồi đổi text
+                setTimeout(callback, 2000); // Wait 2s before switching text
             }
-        }, 100); // tốc độ gõ từng ký tự
+        }, 80); // Typing speed per character
     }
 
     function cycleMessages() {

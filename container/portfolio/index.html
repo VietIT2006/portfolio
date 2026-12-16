@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
+    <title>Portfolio | Mai Sơn Việt</title>
     <link rel="stylesheet" href="../../nav/nav.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
@@ -35,55 +35,53 @@
     </nav>
     <div class="container">
         <div class="portfolio-container">
-            <!-- Phần giới thiệu bản thân -->
+            <!-- Personal Introduction -->
             <section class="about-me">
-                <h2>From Mai Son Viet</h2>
-                <p>Xin chào, tôi là một kỹ sư phần mềm tận tâm với sứ mệnh kết hợp giữa tư duy logic và sức sáng tạo đột
-                    phá. Tôi chuyên tâm vào việc kiến tạo những ứng dụng web không chỉ có hiệu năng mạnh mẽ mà còn sở
-                    hữu giao diện tinh tế cùng trải nghiệm người dùng (UX) tối ưu. Với tinh thần không ngừng học hỏi,
-                    tôi luôn chủ động cập nhật các xu hướng công nghệ mới nhất để mang lại những giải pháp giá trị và
-                    hiện đại</p>
+                <h2>From Mai Sơn Việt</h2>
+                <p>I am a dedicated Software Engineering student at PTIT HCMC (born 2006) driven by a passion for
+                    system architecture and full-stack development. I specialize in building end-to-end applications
+                    that pair smooth, responsive user interfaces with scalable, fault-tolerant backend services.</p>
                 <div class="about-me-gif" style="text-align: center; margin: 15px 0;">
                     <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZzNkMXpjYXhibnR6bzZrenRpaXZieDhuMzFkZ3B5cXIwajZkem5zeSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l4EpeErFp4AgqiZB6/giphy.gif"
                         alt="Animated GIF" style="max-width: 100%; border-radius: 10px;">
                 </div>
-                <p>I am a dedicated Software Engineer driven by a passion for technology and innovation. I specialize in
-                    building high-performance web applications that bridge the gap between robust functionality and
-                    seamless user experiences (UX). With a commitment to continuous growth, I stay at the forefront of
-                    the industry by mastering cutting-edge technologies to deliver modern, scalable solutions.</p>
+                <p>My current focus spans Microservices with Java (Spring Boot, Spring Cloud, Resilience4j), Go-based
+                    SaaS architectures, and cross-platform PC &amp; mobile applications using React Native and Electron.
+                    I also manage and self-deploy production workloads on Linux VPS with Nginx, PM2, and Cloudflare
+                    SSL.</p>
             </section>
             <section class="viewer-reviews">
-                <h2>Đánh giá từ người xem</h2>
+                <h2>Viewer Reviews</h2>
 
                 <form id="review-form">
                     <div class="form-group">
-                        <label for="reviewer-name">Tên của bạn <span class="required">*</span></label>
-                        <input type="text" id="reviewer-name" required placeholder="Nhập tên của bạn">
+                        <label for="reviewer-name">Your Name <span class="required">*</span></label>
+                        <input type="text" id="reviewer-name" required placeholder="Enter your name">
                     </div>
 
                     <div class="form-group">
-                        <label>Đánh giá sao <span class="required">*</span></label>
+                        <label>Star Rating <span class="required">*</span></label>
                         <div class="star-rating">
                             <input type="radio" id="star5" name="rating" value="5" required />
-                            <label for="star5" title="5 sao">★</label>
+                            <label for="star5" title="5 stars">★</label>
                             <input type="radio" id="star4" name="rating" value="4" />
-                            <label for="star4" title="4 sao">★</label>
+                            <label for="star4" title="4 stars">★</label>
                             <input type="radio" id="star3" name="rating" value="3" />
-                            <label for="star3" title="3 sao">★</label>
+                            <label for="star3" title="3 stars">★</label>
                             <input type="radio" id="star2" name="rating" value="2" />
-                            <label for="star2" title="2 sao">★</label>
+                            <label for="star2" title="2 stars">★</label>
                             <input type="radio" id="star1" name="rating" value="1" />
-                            <label for="star1" title="1 sao">★</label>
+                            <label for="star1" title="1 star">★</label>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="reviewer-comment">Comment </label>
+                        <label for="reviewer-comment">Comment</label>
                         <textarea id="reviewer-comment" rows="4"
-                            placeholder="Nhập nhận xét của bạn tùy ý..."></textarea>
+                            placeholder="Share your feedback (optional)..."></textarea>
                     </div>
 
-                    <button type="submit" class="submit-btn" id="submit-btn">Gửi đánh giá</button>
+                    <button type="submit" class="submit-btn" id="submit-btn">Submit Review</button>
                 </form>
 
                 <div class="reviews-list" id="reviews-list">

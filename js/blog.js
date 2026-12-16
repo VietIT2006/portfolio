@@ -4,7 +4,7 @@ let container = document.querySelector(".container");
 fetch("../../data/page.json")
   .then((response) => {
     if (!response.ok) {
-      throw new Error("Lỗi HTTP: " + response.status);
+      throw new Error("HTTP error: " + response.status);
     }
     return response.json();
   })
@@ -37,4 +37,4 @@ fetch("../../data/page.json")
       container.insertBefore(page, document.querySelector(".topic"));
     });
   })
-  .catch((err) => console.error("Lỗi khi đọc JSON:", err));
+  .catch((err) => console.error("Failed to load JSON:", err));

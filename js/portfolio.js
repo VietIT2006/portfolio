@@ -4,8 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Add some initial mock data for demonstration
     const initialReviews = [
-        { name: "Người dùng A", rating: 5, comment: "Portfolio rất đẹp và chuyên nghiệp!" },
-        { name: "Người dùng B", rating: 4, comment: "" } // Example without comment
+        { name: "Visitor A", rating: 5, comment: "Clean, modern, and professional portfolio!" },
+        { name: "Visitor B", rating: 4, comment: "" } // Example without comment
     ];
 
     initialReviews.forEach(rev => createReviewElement(rev.name, rev.rating, rev.comment));
@@ -18,12 +18,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const ratingInput = document.querySelector('input[name="rating"]:checked');
 
         if (!nameInput) {
-            alert('Vui lòng nhập tên của bạn.');
+            alert('Please enter your name.');
             return;
         }
 
         if (!ratingInput) {
-            alert('Vui lòng chọn số sao đánh giá.');
+            alert('Please select a star rating.');
             return;
         }
 
