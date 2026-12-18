@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
     <title>Thư viện MP3 | Mai Sơn Việt</title>
-    <link rel="stylesheet" href="../nav/nav.css">
+    <link rel="stylesheet" href="../nav/nav.css?v=20261218-4">
     <style>
         body { padding: 32px 0 100px; }
         .winter { opacity: .85; }
@@ -61,7 +61,8 @@
         .track .listen { color: var(--accent); border-radius: 50%; width: 39px; height: 39px; padding: 0; }
         .track [aria-pressed=true] { background: var(--accent); color: #0b1525; }
         .track.hidden-track strong { color: var(--muted); font-weight: 400; }
-        footer { margin-top: 20px; padding: 14px 18px; border-radius: 12px; background: #07101fdd; }
+        #visibility-note { margin-top: 20px; padding: 14px 18px; border-radius: 12px; background: #07101fdd; }
+        .site-footer { margin-top: 24px; }
         @media (max-width: 480px) {
             body { padding-top: 20px; }
             header strong, header a, .summary span { font-size: 14px; }
@@ -126,11 +127,15 @@
         <p id="result" role="status"></p>
         <div class="summary" hidden><h2>Danh sách phát</h2><span id="count"></span></div>
         <div id="tracks"></div>
-        <footer hidden><p>Nút Ẩn chỉ gỡ bài khỏi danh sách phát. Người có đường dẫn trực tiếp vẫn nghe được tệp.</p></footer>
+        <p id="visibility-note" hidden>Nút Ẩn chỉ gỡ bài khỏi danh sách phát. Người có đường dẫn trực tiếp vẫn nghe được tệp.</p>
         <audio preload="none"></audio>
     </main>
+    <footer class="site-footer">
+        <small>© <span class="copyright-year">2026</span> <strong>Mai Sơn Việt</strong>. Bảo lưu mọi quyền.</small>
+    </footer>
     <script src="../js/music-cloud.js"></script>
     <script>
+        document.querySelector('.copyright-year').textContent = new Date().getFullYear();
         const drop = document.querySelector('#drop');
         const pick = document.querySelector('#pick');
         const input = drop.querySelector('input');
@@ -203,7 +208,7 @@
         audio.onplay = audio.onpause = markPlaying;
         function render(tracks) {
             document.querySelector('.summary').hidden = false;
-            document.querySelector('footer').hidden = !canEdit;
+            document.querySelector('#visibility-note').hidden = !canEdit;
             document.querySelector('#count').textContent = tracks.filter(t => !t.hidden).length + ' bài đang hiện';
             list.replaceChildren(...tracks.map(track => {
                 const row = document.createElement('div');

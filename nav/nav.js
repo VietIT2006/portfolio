@@ -5,6 +5,7 @@
     const motionButton = document.querySelector('.motion-toggle');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+    document.querySelector('.copyright-year').textContent = new Date().getFullYear();
 
     function setMotion(enabled) {
         root.dataset.motion = enabled ? 'on' : 'off';

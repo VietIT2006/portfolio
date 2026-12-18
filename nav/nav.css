@@ -33,7 +33,7 @@ button { cursor: pointer; }
 
 /* Leave the landscape in place while the globe fades into the page. */
 .is-loading { overflow: hidden; }
-.is-loading body > :is(nav, .container) { visibility: hidden; }
+.is-loading body > :is(nav, .container, .site-footer) { visibility: hidden; }
 .is-loading .container *, .is-loading .container *::before {
     animation-play-state: paused !important;
 }
@@ -87,6 +87,29 @@ button { cursor: pointer; }
 @keyframes winter-glint {
     from { transform: translateX(0); }
     to { transform: translateX(92%); }
+}
+
+.site-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 16px var(--pod-space, 28px);
+    color: #ced9e7;
+    text-align: center;
+    text-shadow: 0 1px 5px #020815;
+}
+.site-footer small { font-size: 13px; line-height: 1.6; }
+.site-footer strong { color: #ffb17d; font-weight: 600; white-space: nowrap; }
+.site-footer::before, .site-footer::after {
+    content: "";
+    width: clamp(0px, 10vw, 88px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ffb17d80);
+}
+.site-footer::after { transform: rotate(180deg); }
+@media (max-width: 480px) {
+    .site-footer::before, .site-footer::after { display: none; }
 }
 
 /* The sky stays behind the page, even when scrolling. */

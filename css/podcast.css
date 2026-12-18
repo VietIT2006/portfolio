@@ -2,8 +2,10 @@
     --pod-space: calc(116px + env(safe-area-inset-bottom));
     scroll-padding-bottom: var(--pod-space);
 }
-body > .container { padding-bottom: var(--pod-space); }
-body > main.container { padding-bottom: max(18vh, var(--pod-space)); }
+body { display: flex; flex-direction: column; min-height: 100svh; }
+body > .container { padding-bottom: 24px; margin-block: 0; }
+body > main.container { flex: 1 0 auto; min-height: 0; }
+.site-footer { margin-top: auto; }
 .is-loading .podcast { visibility: hidden; }
 .podcast {
     --pod-base: #0c1729;
@@ -237,7 +239,4 @@ body > main.container { padding-bottom: max(18vh, var(--pod-space)); }
     .pod-art { display: none; }
     .pod-bar { column-gap: 1px; grid-template-columns: minmax(0, 1fr) auto 32px 32px; }
     .pod-bar button { width: 32px; }
-}
-@media (max-width: 760px) {
-    body > main.container { padding-bottom: var(--pod-space); }
 }
