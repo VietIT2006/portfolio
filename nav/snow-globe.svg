@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 240 244" width="240" height="244">
+    <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#0b1c3b"/>
+            <stop offset=".65" stop-color="#38659b"/>
+            <stop offset="1" stop-color="#ffb68c"/>
+        </linearGradient>
+        <radialGradient id="glass">
+            <stop offset=".72" stop-color="#e5f8ff" stop-opacity="0"/>
+            <stop offset=".94" stop-color="#b5e1ff" stop-opacity=".15"/>
+            <stop offset="1" stop-color="#d9eeff" stop-opacity=".55"/>
+        </radialGradient>
+        <radialGradient id="light">
+            <stop stop-color="#fff1ac"/>
+            <stop offset=".35" stop-color="#ff9a48" stop-opacity=".7"/>
+            <stop offset="1" stop-color="#ff783b" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="wood">
+            <stop stop-color="#281d25"/>
+            <stop offset=".24" stop-color="#8d4c32"/>
+            <stop offset=".46" stop-color="#c17b4f"/>
+            <stop offset=".81" stop-color="#6b372c"/>
+            <stop offset="1" stop-color="#2d1f29"/>
+        </linearGradient>
+        <clipPath id="dome"><circle cx="120" cy="111" r="103"/></clipPath>
+        <g id="fir">
+            <path fill="#142e4b" d="M-2 0v-12h-15l8-15h-5l9-14h-5L0-65l10 24H5l9 14H9l8 15H2V0Z"/>
+            <path fill="#c2e4ff" d="M0-65l-9 22 7-4 3 2 4-3 4 5ZM-6-39l-7 11 10-4 4 2 6-3 6 5-5-9-7 3ZM-9-24l-7 11 12-5 6 3 6-4 8 5-5-9-10 4Z"/>
+        </g>
+        <g id="window">
+            <rect width="14" height="17" rx="1" fill="#ffcc77" stroke="#301e29" stroke-width="2"/>
+            <path d="M7 0v17M0 8h14" stroke="#60312b" stroke-width="1.5"/>
+            <path d="M-2 17h18" stroke="#fff4e4" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <pattern id="snow" width="67" height="71" patternUnits="userSpaceOnUse">
+            <g fill="white">
+                <circle cx="15" cy="8" r="1.5"/><circle cx="38" cy="22" r=".9"/>
+                <circle cx="60" cy="11" r=".8"/><circle cx="11" cy="46" r=".9"/>
+                <circle cx="31" cy="61" r="1.2"/><circle cx="52" cy="43" r="1.8"/>
+            </g>
+        </pattern>
+    </defs>
+    <style>
+        @media (prefers-reduced-motion: no-preference) {
+            .snow { animation: fall 2.5s linear infinite; }
+            .snow.far { animation-duration: 4.4s; animation-delay: -1.6s; }
+            .glow { animation: glow 1.3s ease-in-out infinite alternate; }
+            .smoke { animation: rise 2s ease-out infinite; }
+            .smoke + .smoke { animation-delay: -1s; }
+        }
+        @keyframes fall {
+            0% { transform: translate(0,-71px); }
+            50% { transform: translate(-9px,-35.5px); }
+            100% { transform: translate(0,0); }
+        }
+        @keyframes glow { from { opacity: .5; } to { opacity: .95; } }
+        @keyframes rise {
+            0% { opacity: 0; }
+            20% { opacity: .65; }
+            100% { transform: translate(10px,-26px); opacity: 0; }
+        }
+    </style>
+
+    <g clip-path="url(#dome)">
+        <path fill="url(#sky)" d="M0 0H240V224H0Z"/>
+        <path fill="#fff3c8" d="M164 39a18 18 0 1 0 20 26 20 20 0 0 1-20-26Z"/>
+        <path fill="#e6f5ff" d="M86 42l2 7 6 2-6 2-2 7-2-7-6-2 6-2ZM123 30l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+        <path fill="#334f79" d="M0 147l60-64 43 43 36-37 13 11 33-29 55 74v51H0Z"/>
+        <path fill="#a6c8ea" d="M38 107l22-24 28 28-25-15-3 7-7-3ZM151 101l34-30 35 47-31-28-7 4-3-6Z"/>
+        <path class="snow far" fill="url(#snow)" opacity=".5" d="M0 0H260V300H0Z"/>
+        <use xlink:href="#fir" transform="translate(75 158) scale(.91)"/>
+        <use xlink:href="#fir" transform="translate(179 165) scale(1.16)"/>
+        <use xlink:href="#fir" transform="translate(203 162) scale(.87)"/>
+        <path fill="#cce4f8" d="M0 150Q52 131 112 152T240 139V230H0Z"/>
+
+        <!-- Cabin, chimney and warm reflections on the snow -->
+        <g fill="none" stroke="#e2eeff" stroke-linecap="round" stroke-width="3" opacity=".55">
+            <path class="smoke" d="M145 98q-6-5 0-10t0-9"/>
+            <path class="smoke" d="M145 98q-6-5 0-10t0-9"/>
+        </g>
+        <path fill="#573338" d="M139 94h12v28h-12Z"/>
+        <path d="M138 94h14" stroke="white" stroke-width="5" stroke-linecap="round"/>
+        <path fill="#643832" d="M79 133l31-39 30 39v32H79Z"/>
+        <path fill="#39283a" d="M140 133h28v32h-28Z"/>
+        <path fill="#819ec7" d="M110 95h35l31 41h-36Z"/>
+        <path fill="none" stroke="#30253a" stroke-width="7" stroke-linejoin="round" d="M73 138l37-43 32 43h34"/>
+        <path fill="none" stroke="#effaff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"
+              d="M72 134l38-43h34l32 43h-34l-32-43"/>
+        <path d="M104 165v-27h14v27" fill="#341f29" stroke="#ad6444" stroke-width="2"/>
+        <use xlink:href="#window" x="85" y="137"/>
+        <use xlink:href="#window" x="148" y="140"/>
+        <circle cx="110" cy="121" r="6" fill="#ffd882" stroke="#412230" stroke-width="2"/>
+        <path d="M110 115v12m-6-6h12" stroke="#613732" stroke-width="1.5"/>
+        <path fill="#f3faff" d="M0 162q54 7 91 1t69 1 80-4v70H0Z"/>
+        <g class="glow" fill="url(#light)">
+            <circle cx="92" cy="146" r="22"/><circle cx="155" cy="149" r="20"/>
+            <circle cx="110" cy="121" r="14"/><ellipse cx="92" cy="166" rx="22" ry="7"/>
+        </g>
+        <use xlink:href="#fir" transform="translate(51 183) scale(1.56)"/>
+        <use xlink:href="#fir" transform="translate(71 187) scale(.91)"/>
+        <use xlink:href="#fir" transform="translate(185 188) scale(1.05)"/>
+        <path fill="#c1dff8" d="M0 183q49-18 106 0 69-22 134-6v53H0Z"/>
+        <path fill="#fff" d="M0 177q64-12 174 22l-54 31L0 209Z"/>
+        <path class="snow" fill="url(#snow)" d="M0 0H260V300H0Z"/>
+    </g>
+    <circle cx="120" cy="111" r="103" fill="url(#glass)" stroke="#d4edff" stroke-width="2"/>
+    <g stroke="#fff" stroke-linecap="round" fill="none">
+        <path d="M38 74q11-24 34-39" stroke-width="8" opacity=".5"/>
+        <path d="M83 29l7-3" stroke-width="6" opacity=".5"/>
+        <path d="M207 145q10-24 6-48" stroke-width="3" opacity=".7"/>
+    </g>
+    <path fill="url(#wood)" stroke="#d69163" d="M64 199h112l13 27H51Z"/>
+    <rect x="59" y="196" width="122" height="9" rx="4.5" fill="url(#wood)" stroke="#ffbe80"/>
+    <rect x="47" y="223" width="146" height="10" rx="5" fill="url(#wood)" stroke="#db9055"/>
+    <path fill="#ffda9d" d="M120 207l3 5 5 2-5 2-3 5-3-5-5-2 5-2Z"/>
+</svg>

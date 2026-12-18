@@ -1,62 +1,109 @@
-document.addEventListener('DOMContentLoaded', () => {
-    function updateClock() {
-        const clockEl = document.getElementById('nav-clock');
-        if (clockEl) {
-            const now = new Date();
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
-            clockEl.textContent = `${hours}:${minutes}:${seconds}`;
+(() => {
+    const root = document.documentElement;
+    const nav = document.querySelector('nav');
+    const clock = document.getElementById('nav-clock');
+    const motionButton = document.querySelector('.motion-toggle');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+
+    function setMotion(enabled) {
+        root.dataset.motion = enabled ? 'on' : 'off';
+        if (!enabled) {
+            document.querySelectorAll('.arrive').forEach(el => el.classList.remove('arrive'));
         }
+        const label = enabled ? 'Pause animations' : 'Play animations';
+        motionButton.title = label;
+        motionButton.setAttribute('aria-label', label);
+        document.dispatchEvent(new Event('motionchange'));
     }
-    
+
+    let preference;
+    try { preference = localStorage.getItem('portfolio-motion'); } catch {}
+    setMotion(preference ? preference === 'on' : !reduced.matches);
+    reduced.addEventListener('change', () => setMotion(!reduced.matches));
+    motionButton.addEventListener('click', () => {
+        root.classList.add('motion-changed');
+        setMotion(root.dataset.motion === 'off');
+        try { localStorage.setItem('portfolio-motion', root.dataset.motion); } catch {}
+    });
+
+    function updateClock() { clock.textContent = new Date().toTimeString().slice(0, 8); }
     updateClock();
     setInterval(updateClock, 1000);
 
-    // Highlight active nav link
-    const navLinks = document.querySelectorAll('.nav-link a');
-    const currentURL = window.location.href.split('?')[0].split('#')[0];
-    
-    navLinks.forEach(link => {
-        if (link.href === currentURL) {
-            link.parentElement.classList.add('active');
+    const current = location.pathname.replace(/index\.html$/, '');
+    const links = [...nav.querySelectorAll('.nav-link a')];
+    const active = links.find(a => a.pathname.replace(/index\.html$/, '') === current);
+    (active || links[0]).setAttribute('aria-current', 'page');
+
+    function updateScroll() {
+        const distance = root.scrollHeight - innerHeight;
+        nav.style.setProperty('--progress', distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0);
+        nav.classList.toggle('scrolled', scrollY > 8);
+    }
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    new ResizeObserver(updateScroll).observe(document.body);
+
+    const winter = document.createElement('div');
+    winter.className = 'winter';
+    winter.setAttribute('aria-hidden', 'true');
+    winter.innerHTML = '<div class="snow"></div><span class="meteor"></span><span class="meteor"></span>';
+    document.body.prepend(winter);
+    const snow = winter.querySelector('.snow');
+    for (let i = 0; i < Math.min(42, Math.ceil(innerWidth / 28)); i++) {
+        const flake = document.createElement('i');
+        const size = 1 + Math.random() ** 2 * 3.6;
+        const duration = 24 - size * 3 + Math.random() * 4;
+        flake.className = 'flake';
+        flake.style.cssText = `
+            width: ${size}px; height: ${size}px;
+            left: ${Math.random() * 102}%;
+            opacity: ${.18 + Math.random() * .5};
+            animation-duration: ${duration}s;
+            animation-delay: ${-Math.random() * duration}s;`;
+        if (size > 3.4) flake.style.background = 'radial-gradient(#edf6ff, transparent 75%)';
+        snow.appendChild(flake);
+    }
+
+    // Observe new cards too, including fetched posts and swapped skill tabs.
+    const content = document.querySelector('.container');
+    if (!('IntersectionObserver' in window)) return;
+    const reveal = new IntersectionObserver(entries => {
+        let index = 0;
+        for (const {target, isIntersecting} of entries) {
+            if (!isIntersecting) continue;
+            reveal.unobserve(target);
+            target.classList.remove('waiting');
+            if (root.dataset.motion === 'off') continue;
+            target.style.setProperty('--delay', Math.min(index++, 5) * 45 + 'ms');
+            target.classList.add('arrive');
+            target.addEventListener('animationend', () => target.classList.remove('arrive'), {once: true});
         }
     });
-
-    // Minimal winter loading overlay
-    const loader = document.createElement('div');
-    loader.className = 'winter-loader';
-    loader.innerHTML = `
-        <div class="winter-loader__spinner">
-            <span class="winter-loader__dot"></span>
-        </div>
-    `;
-    document.body.appendChild(loader);
-
-    setTimeout(() => {
-        loader.classList.add('is-hidden');
-        setTimeout(() => loader.remove(), 400);
-    }, 450);
-
-    // Subtle falling snow particles
-    const snowContainer = document.createElement('div');
-    snowContainer.className = 'winter-snow-container';
-    document.body.appendChild(snowContainer);
-
-    const flakeCount = 32;
-    for (let i = 0; i < flakeCount; i++) {
-        const flake = document.createElement('span');
-        const size = 2 + Math.random() * 4;
-        flake.className = 'snowflake';
-        flake.style.width = `${size}px`;
-        flake.style.height = `${size}px`;
-        flake.style.left = `${Math.random() * 100}%`;
-        flake.style.opacity = `${0.2 + Math.random() * 0.5}`;
-        if (size > 4.5) {
-            flake.style.filter = 'blur(1px)';
-        }
-        flake.style.animationDuration = `${7 + Math.random() * 9}s`;
-        flake.style.animationDelay = `${-Math.random() * 12}s`;
-        snowContainer.appendChild(flake);
+    const selector = '.surface, .reveal';
+    function watch(el) {
+        if (root.dataset.motion === 'off') return;
+        el.classList.add('waiting');
+        reveal.observe(el);
     }
-});
+    content.querySelectorAll(selector).forEach(watch);
+    new MutationObserver(records => {
+        for (const record of records) {
+            for (const el of record.addedNodes) {
+                if (el.nodeType === 1 && el.matches(selector)) watch(el);
+            }
+            for (const el of record.removedNodes) {
+                if (el.nodeType === 1) reveal.unobserve(el);
+            }
+        }
+    }).observe(content, {childList: true, subtree: true});
+
+    content.addEventListener('pointermove', event => {
+        if (!finePointer.matches || root.dataset.motion === 'off') return;
+        const card = event.target.closest('.surface');
+        if (!card) return;
+        const bounds = card.getBoundingClientRect();
+        card.style.setProperty('--x', event.clientX - bounds.left + 'px');
+        card.style.setProperty('--y', event.clientY - bounds.top + 'px');
+    });
+})();

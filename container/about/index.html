@@ -4,22 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../../nav/nav.css?v=20261216">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="../../css/about.css">
+    <link rel="stylesheet" href="../../nav/nav.css?v=20261218-3">
+    <link rel="stylesheet" href="../../css/about.css?v=20261218">
 
     <title>About | Mai Sơn Việt</title>
+    <link rel="stylesheet" href="../../css/podcast.css?v=3">
 </head>
 
 <body>
+    <script src="../../nav/loader.js?v=20261218-3"></script>
     <nav>
         <div class="name">
-            <p id="name-text">
-                <i class="fa-regular fa-user"></i>
+            <a id="name-text" href="../../index.html">
+                <img class="icon" src="../../assets/icons/code.svg" alt="">
                 Mai Sơn Việt
-            </p>
+            </a>
         </div>
         <div class="nav-link">
             <div class="home"><a href="../../container/home/index.html">Home</a></div>
@@ -29,13 +28,14 @@
         </div>
         <div class="github">
             <div id="nav-clock" class="nav-clock"></div>
-            <a href="https://github.com/VietIT2006">
-                <i class="fa-brands fa-github"></i>
+            <button type="button" class="motion-toggle" aria-label="Pause animations"></button>
+            <a href="https://github.com/VietIT2006" aria-label="GitHub">
+                <img class="icon" src="../../assets/icons/github.svg" alt="">
             </a>
         </div>
     </nav>
     <div class="container">
-        <div class="conntent">
+        <div class="about-panel reveal">
             <div class="flex">
                 <div class="line">
 
@@ -46,13 +46,13 @@
                 <img src="../../assets/avt.jpg" alt="Profile Picture" id="profile-picture">
                 <div class="about-text">
                     <h1>Mai Sơn Việt</h1>
-                    <p id="text">
+                    <p class="text">
                         Hello! I am Mai Sơn Việt, a Software Engineering student (born 2006) at the Posts and
                         Telecommunications Institute of Technology (PTIT HCMC). I am passionate about engineering
                         end-to-end systems—from smooth, responsive frontends to scalable, fault-tolerant backends—and
                         self-deploying my own products.
                     </p>
-                    <p id="text">
+                    <p class="text">
                         Currently, I focus on Microservices architecture with Java (Spring Boot, Spring Cloud,
                         Resilience4j) and Go-based SaaS platforms. On the client side, I build cross-platform PC and
                         mobile applications using React, React Native, TypeScript, and Electron, alongside managing
@@ -64,9 +64,9 @@
         <section class="skills">
             <h2><span class="section-line"></span> Skills</h2>
 
-            <div class="skills-tabs">
-                <button class="tab_active">Tech Stack</button>
-                <button class="tab">Tools</button>
+            <div class="skills-tabs reveal">
+                <button aria-pressed="true">Tech Stack</button>
+                <button aria-pressed="false">Tools</button>
             </div>
 
             <div class="skills-grid">
@@ -74,8 +74,9 @@
         </section>
 
     </div>
-    <script src="../../js/about.js"></script>
-    <script src="../../nav/nav.js?v=20261216"></script>
+    <script src="../../nav/nav.js?v=20261218-3"></script>
+    <script src="../../js/about.js?v=20261218"></script>
+    <script src="../../js/podcast.js?v=3"></script>
 </body>
 
 </html>

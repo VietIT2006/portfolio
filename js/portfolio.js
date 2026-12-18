@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function createReviewElement(name, rating, comment, prepend = false) {
         const reviewEl = document.createElement('div');
-        reviewEl.className = 'review-item';
+        reviewEl.className = 'review-item surface';
 
         // Create solid stars for the rating, empty stats for the rest
         const starsHtml = '★'.repeat(rating) + '☆'.repeat(5 - rating);

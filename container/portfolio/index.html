@@ -5,20 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio | Mai Sơn Việt</title>
-    <link rel="stylesheet" href="../../nav/nav.css?v=20261216">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="../../css/portfolio.css">
+    <link rel="stylesheet" href="../../nav/nav.css?v=20261218-3">
+    <link rel="stylesheet" href="../../css/portfolio.css?v=20261218">
+    <link rel="stylesheet" href="../../css/podcast.css?v=3">
 </head>
 
 <body>
+    <script src="../../nav/loader.js?v=20261218-3"></script>
     <nav>
         <div class="name">
-            <p id="name-text">
-                <i class="fa-regular fa-user"></i>
+            <a id="name-text" href="../../index.html">
+                <img class="icon" src="../../assets/icons/code.svg" alt="">
                 Mai Sơn Việt
-            </p>
+            </a>
         </div>
         <div class="nav-link">
             <div class="home"><a href="../../container/home/index.html">Home</a></div>
@@ -28,15 +27,16 @@
         </div>
         <div class="github">
             <div id="nav-clock" class="nav-clock"></div>
-            <a href="https://github.com/VietIT2006">
-                <i class="fa-brands fa-github"></i>
+            <button type="button" class="motion-toggle" aria-label="Pause animations"></button>
+            <a href="https://github.com/VietIT2006" aria-label="GitHub">
+                <img class="icon" src="../../assets/icons/github.svg" alt="">
             </a>
         </div>
     </nav>
     <div class="container">
         <div class="portfolio-container">
             <!-- Personal Introduction -->
-            <section class="about-me">
+            <section class="about-me reveal">
                 <h2>From Mai Sơn Việt</h2>
                 <p>I am a dedicated Software Engineering student at PTIT HCMC (born 2006) driven by a passion for
                     system architecture and full-stack development. I specialize in building end-to-end applications
@@ -50,7 +50,7 @@
                     I also manage and self-deploy production workloads on Linux VPS with Nginx, PM2, and Cloudflare
                     SSL.</p>
             </section>
-            <section class="viewer-reviews">
+            <section class="viewer-reviews reveal">
                 <h2>Viewer Reviews</h2>
 
                 <form id="review-form">
@@ -62,15 +62,15 @@
                     <div class="form-group">
                         <label>Star Rating <span class="required">*</span></label>
                         <div class="star-rating">
-                            <input type="radio" id="star5" name="rating" value="5" required />
+                            <input type="radio" id="star5" name="rating" value="5" aria-label="5 stars" required />
                             <label for="star5" title="5 stars">★</label>
-                            <input type="radio" id="star4" name="rating" value="4" />
+                            <input type="radio" id="star4" name="rating" value="4" aria-label="4 stars" />
                             <label for="star4" title="4 stars">★</label>
-                            <input type="radio" id="star3" name="rating" value="3" />
+                            <input type="radio" id="star3" name="rating" value="3" aria-label="3 stars" />
                             <label for="star3" title="3 stars">★</label>
-                            <input type="radio" id="star2" name="rating" value="2" />
+                            <input type="radio" id="star2" name="rating" value="2" aria-label="2 stars" />
                             <label for="star2" title="2 stars">★</label>
-                            <input type="radio" id="star1" name="rating" value="1" />
+                            <input type="radio" id="star1" name="rating" value="1" aria-label="1 star" />
                             <label for="star1" title="1 star">★</label>
                         </div>
                     </div>
@@ -84,14 +84,15 @@
                     <button type="submit" class="submit-btn" id="submit-btn">Submit Review</button>
                 </form>
 
-                <div class="reviews-list" id="reviews-list">
+                <div aria-live="polite" class="reviews-list" id="reviews-list">
                 </div>
             </section>
         </div>
     </div>
 
-    <script src="../../js/portfolio.js"></script>
-    <script src="../../nav/nav.js?v=20261216"></script>
+    <script src="../../nav/nav.js?v=20261218-3"></script>
+    <script src="../../js/portfolio.js?v=20261218"></script>
+    <script src="../../js/podcast.js?v=3"></script>
 </body>
 
 </html>

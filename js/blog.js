@@ -1,5 +1,5 @@
 
-let container = document.querySelector(".container");
+const list = document.querySelector(".page-list");
 
 fetch(`../../data/page.json?v=${Date.now()}`, { cache: "no-store" })
   .then((response) => {
@@ -18,7 +18,7 @@ fetch(`../../data/page.json?v=${Date.now()}`, { cache: "no-store" })
 
     blogPosts.forEach((post) => {
       const page = document.createElement("div");
-      page.className = "page fade-in";
+      page.className = "page surface";
 
       page.innerHTML = `
         <div class="flex">
@@ -31,10 +31,10 @@ fetch(`../../data/page.json?v=${Date.now()}`, { cache: "no-store" })
             <p>${post.content}</p>
           </div>
         </div>
-        <img src="${post.img}" id="img-blog" alt="Mai Sơn Việt">
+        <div class="preview"><img src="${post.img}" alt=""></div>
       `;
 
-      container.insertBefore(page, document.querySelector(".topic"));
+      list.appendChild(page);
     });
   })
   .catch((err) => console.error("Failed to load JSON:", err));

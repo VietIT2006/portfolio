@@ -5,20 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog | Mai Sơn Việt</title>
-    <link rel="stylesheet" href="../../nav/nav.css?v=20261216">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="../../css/blog.css">
+    <link rel="stylesheet" href="../../nav/nav.css?v=20261218-3">
+    <link rel="stylesheet" href="../../css/blog.css?v=20261218">
+    <link rel="stylesheet" href="../../css/podcast.css?v=3">
 </head>
 
 <body>
+    <script src="../../nav/loader.js?v=20261218-3"></script>
     <nav>
         <div class="name">
-            <p id="name-text">
-                <i class="fa-regular fa-user"></i>
+            <a id="name-text" href="../../index.html">
+                <img class="icon" src="../../assets/icons/code.svg" alt="">
                 Mai Sơn Việt
-            </p>
+            </a>
         </div>
         <div class="nav-link">
             <div class="home"><a href="../../container/home/index.html">Home</a></div>
@@ -28,13 +27,15 @@
         </div>
         <div class="github">
             <div id="nav-clock" class="nav-clock"></div>
-            <a href="https://github.com/VietIT2006">
-                <i class="fa-brands fa-github"></i>
+            <button type="button" class="motion-toggle" aria-label="Pause animations"></button>
+            <a href="https://github.com/VietIT2006" aria-label="GitHub">
+                <img class="icon" src="../../assets/icons/github.svg" alt="">
             </a>
         </div>
     </nav>
     <div class="container">
-        <div class="topic">
+        <div class="page-list"></div>
+        <div class="topic reveal">
             <div class="topic-title">Contact Info</div>
             <div class="content">
                 <p>Email: soft.msonviet2006@gmail.com</p>
@@ -43,12 +44,10 @@
                 <a href="https://github.com/VietIT2006">GitHub: VietIT2006</a>
             </div>
         </div>
-        <form action="onsubmit">
-
-        </form>
     </div>
-    <script src="../../js/blog.js?v=20261216"></script>
-    <script src="../../nav/nav.js?v=20261216"></script>
+    <script src="../../nav/nav.js?v=20261218-3"></script>
+    <script src="../../js/blog.js?v=20261218"></script>
+    <script src="../../js/podcast.js?v=3"></script>
 </body>
 
 </html>
