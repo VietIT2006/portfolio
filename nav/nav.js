@@ -32,10 +32,16 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    const current = location.pathname.replace(/index\.html$/, '');
     const links = [...nav.querySelectorAll('.nav-link a')];
-    const active = links.find(a => a.pathname.replace(/index\.html$/, '') === current);
-    (active || links[0]).setAttribute('aria-current', 'page');
+    function highlightPage() {
+        const current = location.pathname.replace(/index\.html$/, '');
+        const active = links.find(a => a.pathname.replace(/index\.html$/, '') === current);
+        links.forEach(a => a.removeAttribute('aria-current'));
+        (active || links[0]).setAttribute('aria-current', 'page');
+        updateScroll();
+    }
+    highlightPage();
+    document.addEventListener('pagechange', highlightPage);
 
     function updateScroll() {
         const distance = root.scrollHeight - innerHeight;
@@ -67,7 +73,6 @@
     }
 
     // Observe new cards too, including fetched posts and swapped skill tabs.
-    const content = document.querySelector('.container');
     if (!('IntersectionObserver' in window)) return;
     const reveal = new IntersectionObserver(entries => {
         let index = 0;
@@ -87,8 +92,7 @@
         el.classList.add('waiting');
         reveal.observe(el);
     }
-    content.querySelectorAll(selector).forEach(watch);
-    new MutationObserver(records => {
+    const changes = new MutationObserver(records => {
         for (const record of records) {
             for (const el of record.addedNodes) {
                 if (el.nodeType === 1 && el.matches(selector)) watch(el);
@@ -97,9 +101,18 @@
                 if (el.nodeType === 1) reveal.unobserve(el);
             }
         }
-    }).observe(content, {childList: true, subtree: true});
+    });
+    function watchPage() {
+        changes.disconnect();
+        reveal.disconnect();
+        const content = document.querySelector('.container');
+        content.querySelectorAll(selector).forEach(watch);
+        changes.observe(content, {childList: true, subtree: true});
+    }
+    watchPage();
+    document.addEventListener('pagechange', watchPage);
 
-    content.addEventListener('pointermove', event => {
+    document.addEventListener('pointermove', event => {
         if (!finePointer.matches || root.dataset.motion === 'off') return;
         const card = event.target.closest('.surface');
         if (!card) return;

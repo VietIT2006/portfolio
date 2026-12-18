@@ -7,7 +7,6 @@ body > .container { padding-bottom: 24px; margin-block: 0; }
 body > main.container { flex: 1 0 auto; min-height: 0; }
 /* At the end of a page the dock rests above the copyright, leaving both visible. */
 .site-footer { order: 1; }
-.is-loading .podcast { visibility: hidden; }
 .podcast {
     --pod-base: #0c1729;
     position: sticky;

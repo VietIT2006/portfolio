@@ -31,62 +31,64 @@ button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 
-/* Leave the landscape in place while the globe fades into the page. */
-.is-loading { overflow: hidden; }
-.is-loading body > :is(nav, .container, .site-footer) { visibility: hidden; }
-.is-loading .container *, .is-loading .container *::before {
-    animation-play-state: paused !important;
+/* The page can paint behind the curtains before the reveal starts. */
+.curtain-active :is(.flake, .meteor, .orbit, .skill-bubble) {
+    animation-play-state: paused;
 }
 .winter-loader {
     position: fixed;
     inset: 0;
+    /* The seam stays centered when the next page has a scrollbar. */
+    width: 100vw;
     z-index: 20;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding-bottom: 6vh;
-    background: radial-gradient(circle at 50% 42%, #598dcb38, transparent min(45vh, 420px));
-    transition: opacity .18s ease;
-    user-select: none;
-}
-.winter-loader img {
-    width: min(60vw, 42vh, 254px);
-    height: auto;
-    animation: winter-float 2s ease-in-out infinite;
-}
-.winter-loader span {
-    margin: clamp(10px, 3vh, 26px) 0 16px;
-    color: #e2f2ff;
-    text-transform: uppercase;
-    font: 600 13px/1.2 Consolas, monospace;
-    letter-spacing: .32em;
-    padding-left: .32em;
-}
-.frost-track {
-    width: min(46vw, 180px);
-    height: 3px;
-    border-radius: 3px;
     overflow: hidden;
-    background: #cde7ff38;
-}
-.frost-track::before {
-    content: "";
-    display: block;
-    height: 100%;
-    width: 52%;
-    background: linear-gradient(90deg, #ff914f80, var(--accent) 38%, #fff0d6 55%, var(--accent) 72%, #ff914f80);
-    border-radius: inherit;
-    animation: winter-glint .58s ease-in-out infinite alternate;
-}
-.winter-loader.is-leaving {
-    opacity: 0;
+    display: grid;
+    place-items: center;
+    user-select: none;
     pointer-events: none;
 }
-@keyframes winter-float { 50% { transform: translateY(-8px); } }
-@keyframes winter-glint {
-    from { transform: translateX(0); }
-    to { transform: translateX(92%); }
+.winter-loader[data-phase="idle"] { visibility: hidden; }
+.winter-loader[data-phase="closed"] { cursor: pointer; }
+.winter-loader:is([data-phase="closed"], [data-phase="closing"], [data-phase="waiting"]) { pointer-events: auto; }
+.curtain {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(50% + 1px);
+    background: #09172d url("curtain.svg") center / 100% 100% no-repeat;
+    transform-origin: left center;
+    transform: translate3d(-62%, 0, 0) scaleX(.6);
+}
+.curtain-right { left: 100%; transform: translate3d(62%, 0, 0) scaleX(-.6); }
+.curtain-active .curtain { will-change: transform; }
+.winter-loader:is([data-phase="closed"], [data-phase="closing"], [data-phase="waiting"]) .curtain {
+    transform: translate3d(0, 0, 0) scaleX(1);
+}
+.winter-loader:is([data-phase="closed"], [data-phase="closing"], [data-phase="waiting"]) .curtain-right {
+    transform: translate3d(0, 0, 0) scaleX(-1);
+}
+[data-phase="closing"] .curtain { transition: transform 300ms cubic-bezier(.38, 0, .22, 1); }
+[data-phase="opening"] .curtain { transition: transform 450ms cubic-bezier(.25, .1, .18, 1); }
+.first-visit[data-phase="opening"] .curtain { transition-duration: 580ms; }
+.winter-seal {
+    display: none;
+    position: relative;
+    width: clamp(74px, 12vmin, 110px);
+    color: #ffcd8f;
+    border-radius: 50%;
+    background: #09172d;
+    box-shadow: 0 8px 30px #020613a8, 0 0 48px #ffab5530;
+}
+.winter-seal svg { display: block; width: 100%; }
+.first-visit .winter-seal { display: block; }
+[data-phase="waiting"] .winter-seal {
+    display: block;
+    animation: late-seal .2s .35s backwards;
+}
+@keyframes late-seal { from { opacity: 0; } }
+[data-phase="opening"] .winter-seal {
+    opacity: 0;
+    transform: scale(.8);
+    transition: opacity 140ms ease-out, transform 140ms ease-out;
 }
 
 .site-footer {

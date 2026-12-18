@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="700" height="900" viewBox="0 0 700 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="silk">
+      <stop stop-color="#030919"/>
+      <stop offset=".08" stop-color="#07132c"/>
+      <stop offset=".26" stop-color="#142c53"/>
+      <stop offset=".43" stop-color="#243f68"/>
+      <stop offset=".53" stop-color="#203a63"/>
+      <stop offset=".72" stop-color="#13284c"/>
+      <stop offset=".88" stop-color="#081632"/>
+      <stop offset="1" stop-color="#030919"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#020716" stop-opacity=".75"/>
+      <stop offset=".13" stop-color="#061125" stop-opacity=".03"/>
+      <stop offset=".53" stop-color="#020918" stop-opacity=".52"/>
+      <stop offset=".85" stop-color="#010719" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#010717" stop-opacity=".72"/>
+    </linearGradient>
+    <linearGradient id="thread" x2="0" y2="1">
+      <stop stop-color="#92613b"/>
+      <stop offset=".25" stop-color="#f4bf7c"/>
+      <stop offset=".47" stop-color="#b57647"/>
+      <stop offset=".82" stop-color="#ffdd99"/>
+      <stop offset="1" stop-color="#955427"/>
+    </linearGradient>
+    <linearGradient id="hem">
+      <stop stop-color="#614033"/>
+      <stop offset=".41" stop-color="#ffda97"/>
+      <stop offset="1" stop-color="#684333"/>
+    </linearGradient>
+    <!-- Folds taper at the rail and widen at the embroidered hem. -->
+    <g id="fold">
+      <path d="M9 0H94Q91 250 100 900H0Q12 265 9 0Z" fill="url(#silk)"/>
+      <path d="M24 0C36 140 20 408 16 900H2Q18 242 14 0Z" fill="#030c21" opacity=".32"/>
+      <path d="M85 0Q78 375 94 900H81Q90 345 70 0Z" fill="#4f78a3" opacity=".09"/>
+      <path id="band" d="M0 812Q42 843 100 812" fill="none" stroke="url(#hem)" stroke-width="2"/>
+      <use xlink:href="#band" y="8" stroke-dasharray="2 4"/>
+      <use xlink:href="#band" y="16"/>
+      <path d="M48 851l3 8 6 3-6 3-3 8-3-8-6-3 6-3Z" fill="#f9c686"/>
+    </g>
+  </defs>
+  <path fill="#030919" d="M0 0H700V900H0Z"/>
+  <use xlink:href="#fold" transform="translate(-35) scale(1.18 1)"/>
+  <use xlink:href="#fold" transform="translate(83) scale(.84 1)"/>
+  <use xlink:href="#fold" transform="translate(167) scale(1.27 1)"/>
+  <use xlink:href="#fold" transform="translate(294) scale(.75 1)"/>
+  <use xlink:href="#fold" transform="translate(369) scale(1.06 1)"/>
+  <use xlink:href="#fold" transform="translate(475) scale(.95 1)"/>
+  <use xlink:href="#fold" transform="translate(570) scale(1.14 1)"/>
+  <path fill="url(#shade)" d="M0 0H700V900H0Z"/>
+  <path fill="url(#thread)" d="M683 0h2v900h-2zM691 0h4v900h-4z"/>
+</svg>

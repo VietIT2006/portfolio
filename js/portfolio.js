@@ -1,6 +1,6 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('review-form');
-    const reviewsList = document.getElementById('reviews-list');
+export default function initPortfolio(content) {
+    const form = content.querySelector('#review-form');
+    const reviewsList = content.querySelector('#reviews-list');
 
     // Add some initial mock data for demonstration
     const initialReviews = [
@@ -13,9 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
     form.addEventListener('submit', (e) => {
         e.preventDefault();
 
-        const nameInput = document.getElementById('reviewer-name').value.trim();
-        const commentInput = document.getElementById('reviewer-comment').value.trim();
-        const ratingInput = document.querySelector('input[name="rating"]:checked');
+        const nameInput = content.querySelector('#reviewer-name').value.trim();
+        const commentInput = content.querySelector('#reviewer-comment').value.trim();
+        const ratingInput = content.querySelector('input[name="rating"]:checked');
 
         if (!nameInput) {
             alert('Please enter your name.');
@@ -28,15 +28,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const rating = parseInt(ratingInput.value, 10);
-        
+
         // Add the review
         createReviewElement(nameInput, rating, commentInput, true);
-        
+
         // Reset form to default state
         form.reset();
-        
+
         // Uncheck stars manually for safety
-        document.querySelectorAll('input[name="rating"]').forEach(el => el.checked = false);
+        content.querySelectorAll('input[name="rating"]').forEach(el => el.checked = false);
     });
 
     function createReviewElement(name, rating, comment, prepend = false) {
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Choose a random avatar (images are img1.jpg to img5.jpg)
         const randomAvatarIndex = Math.floor(Math.random() * 5) + 1;
-        const avatarSrc = `../../imgForuser/img${randomAvatarIndex}.jpg`;
+        const avatarSrc = new URL(`../imgForuser/img${randomAvatarIndex}.jpg`, import.meta.url).href;
 
         let html = `
             <div class="review-header">
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         reviewEl.innerHTML = html;
-        
+
         if (prepend) {
             reviewsList.prepend(reviewEl);
         } else {
@@ -82,4 +82,4 @@ document.addEventListener('DOMContentLoaded', () => {
              .replace(/"/g, "&quot;")
              .replace(/'/g, "&#039;");
     }
-});
+}

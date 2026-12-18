@@ -1,6 +1,6 @@
-(() => {
-    const portrait = document.querySelector('.portrait');
-    const skill = document.querySelector('#skill span');
+export default function initHome(content) {
+    const portrait = content.querySelector('.portrait');
+    const skill = content.querySelector('#skill span');
     const roles = [skill.textContent, 'Software Engineering Student', 'Microservices, Mobile & SaaS'];
     let timer;
     let index = 0;
@@ -66,7 +66,7 @@
         clearTimeout(timer);
         index = 0;
         skill.textContent = roles[0];
-        if (document.documentElement.dataset.motion === 'off' || document.hidden) {
+        if (document.documentElement.dataset.motion === 'off' || document.hidden || !portrait.isConnected) {
             window.removeEventListener('pointermove', tilt);
             resetPortrait();
         } else {
@@ -78,5 +78,6 @@
     document.addEventListener('pointerleave', resetPortrait);
     document.addEventListener('visibilitychange', updateMotion);
     document.addEventListener('motionchange', updateMotion);
+    document.addEventListener('pagechange', updateMotion);
     updateMotion();
-})();
+}
