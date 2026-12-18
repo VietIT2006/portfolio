@@ -1,11 +1,8 @@
 (() => {
     const base = new URL('../assets/music/', document.currentScript.src);
-    const mixLink = 'https://www.youtube.com/watch?v=07U4H4m6rQc&list=RD07U4H4m6rQc';
-    const tracks = [
-        { name: 'Midnight Snow', file: 'midnight-snow.mp3', seconds: 108 },
-        { name: 'Amber Lights', file: 'amber-lights.mp3', seconds: 96 },
-        { name: 'Quiet Pines', file: 'quiet-pines.mp3', seconds: 122 }
-    ];
+    const tracks = window.portfolioMusic.filter(track => !track.hidden);
+    if (!tracks.length) return;
+    const editor = document.querySelector('meta[name="music-editor"]');
     const icons = {
         back: '<path fill="currentColor" d="M5 5h2v14H5zm14 0L8 12l11 7z"/>',
         next: '<path fill="currentColor" d="M19 5h-2v14h2zM5 5l11 7-11 7z"/>',
@@ -17,6 +14,8 @@
         down: '<path d="m6 9 6 6 6-6"/>',
         close: '<path d="m6 6 12 12M6 18 18 6"/>',
         add: '<path d="M12 4v16M4 12h16"/>',
+        shuffle: '<path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3m4-6c2-2 3-3 5-3h2m-3-3 3 3-3 3"/>',
+        repeat: '<path d="m15 2 4 4-4 4M19 6H7a4 4 0 0 0-4 4v2m6 10-4-4 4-4m-4 4h12a4 4 0 0 0 4-4v-2"/>',
         headphones: '<path d="M3 15v-3a9 9 0 0 1 18 0v3M3 14h5v7H6q-3 0-3-3zM21 14h-5v7h2q3 0 3-3z"/>'
     };
 
@@ -59,11 +58,14 @@
             ${button('down', 'down', 'Minimize player')}
         </div>
         <div class="pod-panel" id="pod-panel" hidden>
-            <div class="pod-heading"><strong>Winter Podcast</strong>${button('close', 'close', 'Close playlist')}</div>
+            <div class="pod-heading">
+                <strong>Winter Podcast</strong>
+                ${button('shuffle', 'shuffle', 'Shuffle')}
+                ${button('repeat', 'repeat', 'Repeat track')}
+                ${button('close', 'close', 'Close playlist')}
+            </div>
             <div class="pod-tracks"></div>
-            <input type="file" accept="audio/*" multiple hidden>
-            <button type="button" data-action="add">${icon('add')}Add music from device</button>
-            <a class="pod-mix-link" href="${mixLink}" target="_blank" rel="noopener">Open YouTube Mix ↗</a>
+            ${editor ? `<a class="pod-manage" target="_blank" rel="noopener" href="/music">${icon('add')} Quản lý MP3 ↗</a>` : ''}
         </div>
         ${button('expand', 'headphones', 'Expand music player')}`;
     document.body.appendChild(player);
@@ -75,11 +77,13 @@
     const volume = find('.pod-volume input');
     const list = find('.pod-tracks');
     const panel = find('.pod-panel');
-    const files = find('input[type=file]');
     const status = find('.pod-status');
     const storageKey = 'winter-podcast-v2';
     const title = find('.pod-caption strong');
     let current = 0;
+    let shuffled = false;
+    let queue = [];
+    let history = [];
 
     function time(seconds) {
         return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
@@ -136,10 +140,15 @@
         list.replaceChildren(...tracks.map((track, index) => {
             const row = document.createElement('button');
             row.type = 'button';
-            row.textContent = track.name;
-            row.title = track.name;
+            const label = document.createElement('span');
+            label.textContent = track.name;
+            const length = document.createElement('small');
+            length.textContent = track.seconds ? time(track.seconds) : 'MP3';
+            row.append(label, length);
+            row.title = [track.name, track.artist].filter(Boolean).join(' · ');
             if (index === current) row.setAttribute('aria-current', 'true');
             row.addEventListener('click', () => {
+                resetOrder();
                 select(index);
                 play();
                 showPlaylist(false);
@@ -150,7 +159,7 @@
     }
 
     async function play() {
-        status.textContent = tracks[current].file ? 'Winter Podcast' : 'Local music';
+        status.textContent = tracks[current].artist || 'Winter Podcast';
         try {
             await audio.play();
         } catch (error) {
@@ -163,18 +172,41 @@
     function select(index, position = 0) {
         current = (index + tracks.length) % tracks.length;
         const track = tracks[current];
-        audio.src = track.url || new URL(track.file, base).href;
+        audio.src = track.src || new URL(track.file, base).href;
         if (position > 0) audio.currentTime = position;
         player.dataset.art = current % 3;
         title.textContent = track.name;
         title.title = track.name;
-        status.textContent = track.file ? 'Winter Podcast' : 'Local music';
+        status.textContent = track.artist || 'Winter Podcast';
         updateDuration(track.seconds);
         drawPlaylist();
     }
 
+    function resetOrder() {
+        queue = [];
+        history = [];
+    }
+
     function skip(direction) {
-        select(current + direction);
+        if (!shuffled) {
+            select(current + direction);
+        } else if (direction < 0) {
+            if (history.length) {
+                queue.push(current);
+                select(history.pop());
+            } else audio.currentTime = 0;
+        } else {
+            if (!queue.length) {
+                queue = tracks.map((_, index) => index).filter(index => index !== current);
+                for (let i = queue.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [queue[i], queue[j]] = [queue[j], queue[i]];
+                }
+            }
+            history.push(current);
+            if (history.length > tracks.length) history.shift();
+            select(queue.pop() ?? current);
+        }
         play();
     }
 
@@ -183,15 +215,26 @@
     audio.addEventListener('ended', () => skip(1));
     audio.addEventListener('timeupdate', updateTime);
     audio.addEventListener('volumechange', updateVolume);
-    audio.addEventListener('loadedmetadata', () => updateDuration(audio.duration));
+    audio.addEventListener('loadedmetadata', () => {
+        updateDuration(audio.duration);
+        if (Number.isFinite(audio.duration)) {
+            tracks[current].seconds = audio.duration;
+            list.children[current].querySelector('small').textContent = time(audio.duration);
+        }
+    });
     audio.addEventListener('error', () => {
         status.textContent = 'Track unavailable';
         updatePlay();
     });
-    find('.pod-mix-link').addEventListener('click', () => {
-        audio.pause();
-        showPlaylist(false);
-    });
+    control('shuffle').onclick = () => {
+        shuffled = !shuffled;
+        resetOrder();
+        control('shuffle').setAttribute('aria-pressed', String(shuffled));
+    };
+    control('repeat').onclick = () => {
+        audio.loop = !audio.loop;
+        control('repeat').setAttribute('aria-pressed', String(audio.loop));
+    };
     control('play').onclick = () => audio.paused ? play() : audio.pause();
     control('back').onclick = () => skip(-1);
     control('next').onclick = () => skip(1);
@@ -226,20 +269,35 @@
         player.classList.remove('is-mini');
         control('play').focus();
     };
-    control('add').onclick = () => files.click();
-    files.onchange = () => {
-        const added = Array.from(files.files);
-        if (!added.length) return;
-        const first = tracks.length;
-        for (const file of added) {
-            tracks.push({ name: file.name.replace(/\.[^.]+$/, ''), url: URL.createObjectURL(file) });
+    function updateTracks(rows) {
+        const updated = rows.filter(track => !track.hidden);
+        if (!updated.length) return;
+        player.hidden = false;
+        const selected = updated.findIndex(track => track.file === tracks[current].file);
+        if (JSON.stringify(updated) === JSON.stringify(tracks)) return;
+        tracks.splice(0, tracks.length, ...updated);
+        resetOrder();
+        if (selected < 0) {
+            audio.pause();
+            select(0);
+        } else {
+            current = selected;
+            title.textContent = title.title = tracks[current].name;
+            status.textContent = tracks[current].artist || 'Winter Podcast';
+            drawPlaylist();
         }
-        files.value = '';
-        select(first);
-        play();
-        showPlaylist(false);
-        control('list').focus();
-    };
+    }
+
+    if (editor && !window.musicCloud) {
+        window.addEventListener('storage', async event => {
+            if (event.key !== 'winter-library-change') return;
+            try {
+                const response = await fetch('/api/music', { cache: 'no-store' });
+                if (!response.ok) return;
+                updateTracks(await response.json());
+            } catch { /* The local editor may have stopped. */ }
+        });
+    }
     document.addEventListener('pointerdown', event => {
         if (!panel.hidden && !player.contains(event.target)) showPlaylist(false);
     });
@@ -249,13 +307,14 @@
     });
 
     // Keep built-in tracks in sync across the site's separate HTML pages.
-    // Device files stay in this document and are never uploaded.
     window.addEventListener('pagehide', () => {
         const state = {
             file: tracks[current]?.file,
             position: audio.currentTime,
             volume: audio.volume,
             muted: audio.muted,
+            shuffled,
+            repeat: audio.loop,
             mini: player.classList.contains('is-mini'),
             playing: !audio.paused && !audio.ended
         };
@@ -269,6 +328,11 @@
         const index = saved?.file ? tracks.findIndex(track => track.file === saved.file) : -1;
         audio.volume = saved?.volume ?? .6;
         audio.muted = saved?.muted ?? false;
+        shuffled = !!saved?.shuffled;
+        audio.loop = !!saved?.repeat;
+        control('shuffle').setAttribute('aria-pressed', String(shuffled));
+        control('repeat').setAttribute('aria-pressed', String(audio.loop));
+        resetOrder();
         player.classList.toggle('is-mini', !!saved?.mini);
         showPlaylist(false);
         updateVolume();
@@ -278,6 +342,18 @@
             new URL(document.referrer).origin === location.origin) play();
     }
 
+    // Reuse the latest playlist during navigation so cloud playback can resume immediately.
+    if (window.musicCloud) {
+        const key = 'winter-playlist-' + window.musicCloud.url;
+        try {
+            const cached = JSON.parse(sessionStorage.getItem(key));
+            if (cached?.length) tracks.splice(0, tracks.length, ...cached);
+        } catch {}
+        window.musicCloud.watch(rows => {
+            updateTracks(rows);
+            try { sessionStorage.setItem(key, JSON.stringify(tracks)); } catch {}
+        });
+    }
     restore();
     window.addEventListener('pageshow', event => {
         if (event.persisted) restore();
