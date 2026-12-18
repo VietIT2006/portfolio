@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
     <title>Thư viện MP3 | Mai Sơn Việt</title>
-    <link rel="stylesheet" href="../nav/nav.css?v=20261218-4">
+    <link rel="stylesheet" href="../nav/nav.css?v=20261218-5">
     <style>
-        body { padding: 32px 0 100px; }
+        body { display: flex; flex-direction: column; padding-top: 32px; min-height: 100svh; }
         .winter { opacity: .85; }
-        main { width: min(92%, 760px); margin: auto; }
+        main { width: min(92%, 760px); margin: 0 auto 24px; }
         header, .summary, .track { display: flex; align-items: center; gap: 14px; }
         header, .summary { justify-content: space-between; }
         header { padding-bottom: 28px; border-bottom: 1px solid var(--edge); }
@@ -62,7 +62,7 @@
         .track [aria-pressed=true] { background: var(--accent); color: #0b1525; }
         .track.hidden-track strong { color: var(--muted); font-weight: 400; }
         #visibility-note { margin-top: 20px; padding: 14px 18px; border-radius: 12px; background: #07101fdd; }
-        .site-footer { margin-top: 24px; }
+        .site-footer { margin-top: auto; }
         @media (max-width: 480px) {
             body { padding-top: 20px; }
             header strong, header a, .summary span { font-size: 14px; }
@@ -131,7 +131,7 @@
         <audio preload="none"></audio>
     </main>
     <footer class="site-footer">
-        <small>© <span class="copyright-year">2026</span> <strong>Mai Sơn Việt</strong>. Bảo lưu mọi quyền.</small>
+        <small>© <span class="copyright-year">2026</span> <strong>Mai Sơn Việt</strong> <span class="rights">Bảo lưu mọi quyền.</span></small>
     </footer>
     <script src="../js/music-cloud.js"></script>
     <script>

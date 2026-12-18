@@ -5,14 +5,15 @@
 body { display: flex; flex-direction: column; min-height: 100svh; }
 body > .container { padding-bottom: 24px; margin-block: 0; }
 body > main.container { flex: 1 0 auto; min-height: 0; }
-.site-footer { margin-top: auto; }
+/* At the end of a page the dock rests above the copyright, leaving both visible. */
+.site-footer { order: 1; }
 .is-loading .podcast { visibility: hidden; }
 .podcast {
     --pod-base: #0c1729;
-    position: fixed;
-    bottom: calc(22px + env(safe-area-inset-bottom));
-    left: 50%;
-    translate: -50% 0;
+    position: sticky;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    margin: auto auto 0;
+    flex: none;
     z-index: 9;
     width: min(860px, 94%);
     font-size: 14px;
@@ -154,7 +155,7 @@ body > main.container { flex: 1 0 auto; min-height: 0; }
     bottom: calc(100% + 10px);
     width: min(100%, 325px);
     padding: 12px;
-    max-height: calc(100dvh - var(--pod-space) - 16px);
+    max-height: calc(100dvh - var(--pod-space) - 60px);
     overflow: auto;
     background: var(--pod-base);
     animation: arrive .23s var(--ease);
@@ -191,10 +192,25 @@ body > main.container { flex: 1 0 auto; min-height: 0; }
 }
 .podcast [data-action="expand"] { display: none; }
 .podcast.is-mini {
-    left: auto;
-    right: 18px;
-    translate: none;
+    position: fixed;
+    right: max(5vw, (100% - 1240px) / 2);
     width: fit-content;
+}
+.site-footer:has(~ .podcast.is-mini) {
+    margin-top: auto;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 18px max(5vw, (100% - 1240px) / 2) calc(18px + env(safe-area-inset-bottom));
+    min-height: calc(84px + env(safe-area-inset-bottom));
+    border-top: 1px solid #b4d3ff1a;
+    background: #060c17b8;
+}
+.site-footer:has(~ .podcast.is-mini)::before {
+    content: "";
+    width: 22px;
+    height: 18px;
+    background: url("../assets/icons/code.svg") center / contain no-repeat;
+    margin-right: 12px;
 }
 .is-mini .pod-bar { display: none; }
 .is-mini [data-action="expand"] {
@@ -213,6 +229,12 @@ body > main.container { flex: 1 0 auto; min-height: 0; }
     .pod-controls { gap: 1px; }
 }
 @media (max-width: 720px) {
+    .site-footer { padding-block: 12px calc(14px + env(safe-area-inset-bottom)); }
+    .site-footer:has(~ .podcast.is-mini) {
+        min-height: calc(68px + env(safe-area-inset-bottom));
+        padding-block: 10px calc(10px + env(safe-area-inset-bottom));
+        padding-right: calc(5vw + 64px);
+    }
     .podcast { width: min(96%, 510px); bottom: calc(10px + env(safe-area-inset-bottom)); }
     .pod-bar {
         display: grid;
@@ -234,6 +256,10 @@ body > main.container { flex: 1 0 auto; min-height: 0; }
     .pod-volume { grid-area: time; justify-self: end; width: 98px; gap: 0; padding-right: 4px; }
     .pod-volume button { height: 32px; }
     .pod-panel { width: 100%; }
+}
+@media (max-width: 410px) {
+    .site-footer:has(~ .podcast.is-mini) .rights { display: block; font-size: 12px; }
+    .site-footer:has(~ .podcast.is-mini) .rights::before { display: none; }
 }
 @media (max-width: 380px) {
     .pod-art { display: none; }
