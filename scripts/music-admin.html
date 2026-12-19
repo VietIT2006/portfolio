@@ -69,6 +69,31 @@
             .track { gap: 10px; padding: 12px; }
             h2 { font-size: 18px; }
         }
+        #admin-tabs, .review-meta, .reply-title {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+        }
+        #admin-tabs, .reply-title { margin-top: 24px; }
+        #admin-tabs [aria-pressed="true"], .admin-review [type="submit"] {
+            background: var(--accent); color: #170e0a;
+        }
+        .reply-title { justify-content: space-between; margin-bottom: 12px; }
+        .admin-review {
+            padding: clamp(16px, 3vw, 24px); margin-top: 16px; background: #0d1b30f5;
+            border: 1px solid var(--edge); border-radius: 16px; overflow-wrap: anywhere;
+        }
+        .review-meta span { color: #ffbf51; }
+        .review-meta small { margin-left: auto; }
+        .admin-review p { white-space: pre-wrap; }
+        .review-text, .admin-review [role="status"]:not(:empty) { margin-top: 10px; }
+        .admin-review .answer, .published small { color: var(--accent); }
+        .admin-review .answer, .load-more { margin-top: 16px; }
+        .published { border-left: 2px solid var(--accent); padding-left: 15px; margin-top: 16px; }
+        .published p { margin-top: 6px; color: #eef3fa; }
+        .admin-review form { padding: 0; background: transparent; border: 0; }
+        .admin-review textarea {
+            display: block; width: 100%; margin-top: 8px; resize: vertical; font: inherit;
+            border: 1px solid var(--edge); border-radius: 10px; background: #061122; color: white; padding: 12px;
+        }
     </style>
 </head>
 <body>
@@ -86,7 +111,7 @@
         </section>
         <form id="auth" method="post" hidden>
             <p>Dùng email và mật khẩu đã tạo trong <a id="users" target="_blank" rel="noopener">Authentication → Users</a> của dự án portfolio. Tài khoản Supabase Dashboard dùng để quản lý dự án.</p>
-            <label>Email quản trị nhạc<input type="email" name="email" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+            <label>Email quản trị<input type="email" name="email" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
             <label for="password">Mật khẩu</label>
             <div class="password">
                 <input type="password" id="password" name="password" required autocomplete="current-password">
@@ -117,18 +142,31 @@
             <p role="alert"></p>
         </form>
         <button id="signout" hidden>Đăng xuất</button>
-        <div id="drop" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
-            <strong>Kéo thả tệp MP3 vào đây</strong>
-            <small>Bạn có thể chọn nhiều bài cùng lúc.</small>
-            <input type="file" accept=".mp3,audio/mpeg" multiple hidden>
-            <button id="pick">Chọn tệp MP3</button>
+        <div id="admin-tabs" role="group" aria-label="Quản trị portfolio" hidden>
+            <button aria-controls="music-panel" aria-pressed="true">Thư viện MP3</button>
+            <button aria-controls="reply-panel" aria-pressed="false">Bình luận</button>
         </div>
-        <p id="result" role="status"></p>
-        <div class="summary" hidden><h2>Danh sách phát</h2><span id="count"></span></div>
-        <div id="tracks"></div>
-        <p id="visibility-note" hidden>Nút Ẩn chỉ gỡ bài khỏi danh sách phát. Người có đường dẫn trực tiếp vẫn nghe được tệp.</p>
-        <audio preload="none"></audio>
+        <section id="reply-panel" hidden>
+            <div class="reply-title"><h2>Đánh giá trên portfolio</h2><button class="reload-reviews">Làm mới</button></div>
+            <p>Phản hồi của bạn sẽ hiện công khai dưới đánh giá với nhãn Admin.</p>
+            <p role="status"></p>
+            <div class="admin-reviews"></div>
+            <button class="load-more" hidden>Xem thêm</button>
+        </section>
+        <section id="music-panel">
+            <div id="drop" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
+                <strong>Kéo thả tệp MP3 vào đây</strong>
+                <small>Bạn có thể chọn nhiều bài cùng lúc. Tối đa 50 MB mỗi tệp.</small>
+                <input type="file" accept=".mp3,audio/mpeg" multiple hidden>
+                <button id="pick">Chọn tệp MP3</button>
+            </div>
+            <p id="result" role="status"></p>
+            <div class="summary" hidden><h2>Danh sách phát</h2><span id="count"></span></div>
+            <div id="tracks"></div>
+            <p id="visibility-note" hidden>Nút Ẩn chỉ gỡ bài khỏi danh sách phát. Người có đường dẫn trực tiếp vẫn nghe được tệp.</p>
+            <audio preload="none"></audio>
+        </section>
     </main>
     <footer class="site-footer">
         <small>© <span class="copyright-year">2026</span> <strong>Mai Sơn Việt</strong> <span class="rights">Bảo lưu mọi quyền.</span></small>
@@ -349,7 +387,7 @@
                 form.elements.email.value = email.value.trim();
                 recover.hidden = true;
                 form.hidden = false;
-                intro.textContent = 'Đăng nhập để thêm nhạc vào playlist công khai.';
+                intro.textContent = 'Đăng nhập để quản lý nhạc và trả lời bình luận trên portfolio.';
                 password.focus();
             };
             recover.onsubmit = async event => {
@@ -453,7 +491,10 @@
                 showSetup('Chạy đoạn SQL này một lần trong dự án portfolio rồi kiểm tra lại.', await response.text());
                 return;
             }
-            if (!resetting) intro.textContent = 'Đăng nhập để thêm nhạc vào playlist công khai.';
+            if (!resetting) intro.textContent = 'Đăng nhập để quản lý nhạc và trả lời bình luận trên portfolio.';
+            client.auth.onAuthStateChange(event => {
+                if (event === 'SIGNED_OUT' && canEdit) location.reload();
+            });
             signout.onclick = async () => {
                 await client.auth.signOut({scope:'local'});
                 location.reload();
@@ -474,9 +515,14 @@
                     const tracks = await cloud.read();
                     canEdit = true;
                     setup.hidden = true;
-                    intro.textContent = 'Bài mới sẽ xuất hiện trên portfolio ngay sau khi tải lên. Tối đa 50 MB mỗi tệp.';
+                    intro.textContent = 'Bạn có quyền quản lý nhạc và trả lời bình luận.';
                     drop.hidden = false;
                     render(tracks);
+                    import('../js/review-admin.js?v=1').then(({enableReviewAdmin}) => {
+                        if (canEdit) enableReviewAdmin();
+                    }).catch(() => {
+                        intro.textContent = 'Đã mở thư viện nhạc. Hãy tải lại trang để mở phần bình luận.';
+                    });
                 } catch (error) {
                     intro.textContent = 'Đã đăng nhập nhưng chưa kiểm tra được quyền quản lý nhạc.';
                     showSetup('Hãy thử kiểm tra lại quyền truy cập. ' + (error.code || ''), null);

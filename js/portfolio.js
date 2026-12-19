@@ -29,6 +29,18 @@ export default function initPortfolio(content) {
             day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh'
         });
         item.querySelector('.review-comment').textContent = row.comment;
+        if (row.reply) {
+            const reply = document.createElement('div');
+            reply.className = 'admin-reply';
+            reply.innerHTML = '<div><strong>Admin</strong><time></time></div><p></p>';
+            const stamp = reply.querySelector('time');
+            stamp.dateTime = row.replied_at;
+            stamp.textContent = new Date(row.replied_at).toLocaleDateString('en-GB', {
+                day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh'
+            });
+            reply.querySelector('p').textContent = row.reply;
+            item.append(reply);
+        }
         return item;
     }
 
@@ -38,7 +50,7 @@ export default function initPortfolio(content) {
         more.disabled = true;
         if (!list.children.length) summary.textContent = 'Loading reviews…';
         try {
-            const rows = await rpc('portfolio_reviews', {p_before: append ? cursor : null});
+            const rows = await rpc('portfolio_review_threads', {p_before: append ? cursor : null});
             if (request !== version) return;
             if (!append) list.replaceChildren();
             list.append(...rows.map(card));

@@ -1,6 +1,6 @@
 import home from '../js/home.js?v=20261218-5';
 import about from '../js/about.js?v=20261218-5';
-import portfolio from '../js/portfolio.js?v=20261218-6';
+import portfolio from '../js/portfolio.js?v=20261218-7';
 import blog from '../js/blog.js?v=20261218-5';
 import stats from '../js/stats.js?v=1';
 import { recordView } from '../js/community.js?v=1';
