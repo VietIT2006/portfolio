@@ -6,6 +6,7 @@
     <meta name="referrer" content="no-referrer">
     <title>Thư viện MP3 | Mai Sơn Việt</title>
     <link rel="stylesheet" href="../nav/nav.css?v=20261218-7">
+    <link rel="stylesheet" href="../css/review-gifs.css?v=1">
     <style>
         body { display: flex; flex-direction: column; padding-top: 32px; min-height: 100svh; }
         .winter { opacity: .85; }
@@ -518,7 +519,7 @@
                     intro.textContent = 'Bạn có quyền quản lý nhạc và trả lời bình luận.';
                     drop.hidden = false;
                     render(tracks);
-                    import('../js/review-admin.js?v=1').then(({enableReviewAdmin}) => {
+                    import('../js/review-admin.js?v=2').then(({enableReviewAdmin}) => {
                         if (canEdit) enableReviewAdmin();
                     }).catch(() => {
                         intro.textContent = 'Đã mở thư viện nhạc. Hãy tải lại trang để mở phần bình luận.';
