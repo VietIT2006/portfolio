@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snow Snake | Mai Sơn Việt</title>
+    <link rel="stylesheet" href="../../nav/nav.css?v=20261218-12">
+    <link data-page="game" rel="stylesheet" href="../../css/game.css?v=1">
+    <link rel="stylesheet" href="../../css/podcast.css?v=7">
+</head>
+
+<body>
+    <script src="../../nav/loader.js?v=20261218-8"></script>
+    <script defer src="../../nav/fabric.js?v=2"></script>
+    <nav>
+        <div class="name">
+            <a id="name-text" href="../../index.html">
+                <img class="icon" src="../../assets/icons/code.svg" alt="">
+                Mai Sơn Việt
+            </a>
+        </div>
+        <div class="nav-link">
+            <div class="home"><a href="../../container/home/index.html">Home</a></div>
+            <div class="about"><a href="../../container/about/index.html">About</a></div>
+            <div class="portfolio"> <a href="../../container/portfolio/index.html">Portfolio</a></div>
+            <div class="blog"><a href="../../container/blog/index.html">Blog</a></div>
+            <div class="stats"><a href="../../container/stats/index.html">Stats</a></div>
+            <div class="game"><a href="../../container/game/index.html">Game</a></div>
+        </div>
+        <div class="github">
+            <div id="nav-clock" class="nav-clock"></div>
+            <button type="button" class="motion-toggle" aria-label="Pause animations"></button>
+            <a href="https://github.com/VietIT2006" aria-label="GitHub">
+                <img class="icon" src="../../assets/icons/github.svg" alt="">
+            </a>
+        </div>
+    </nav>
+    <main class="container snake-game" data-state="ready">
+        <div class="game-shell">
+            <div class="game-title">
+                <p><svg class="ico-game" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h10c3 0 4 4 5 10 .6 3-2 4-4 2l-2-2H8l-2 2c-2 2-4.6 1-4-2 1-6 2-10 5-10Z M6 11h4 M8 9v4 M15 12h.1 M18 10h.1"/></svg> Mini arcade</p>
+                <h1>Snow <span>Snake</span></h1>
+                <p class="instructions">Eat the apples. Avoid the walls and your own tail.</p>
+            </div>
+            <div class="game-scores">
+                <div><span><svg class="ico-apple" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7C5 3 1 10 5 17s5 3 7 3 3 4 7-3S19 3 12 7ZM12 7c0-3 2-5 5-5 M12 7l-3-4"/></svg> Score</span><strong id="snake-score">000</strong></div>
+                <div><span><svg class="ico-trophy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3v1a5 5 0 0 0 5 5m9-6h4v1a5 5 0 0 1-5 5m-4 2v5m-4 1h8"/></svg> Best</span><strong id="snake-best">000</strong></div>
+            </div>
+            <div class="rink">
+                <canvas width="800" height="640" tabindex="0" aria-label="Snow Snake game board" aria-describedby="snake-help">Use the arrow keys to steer the snake.</canvas>
+                <div class="game-notice" role="status" hidden>
+                    <strong></strong><span></span>
+                </div>
+            </div>
+            <div class="game-controls">
+                <div class="game-speed" role="group" aria-label="Starting speed">
+                    <button data-speed="chill" aria-pressed="false">Chill</button>
+                    <button data-speed="classic" aria-pressed="true">Classic</button>
+                    <button data-speed="rush" aria-pressed="false">Rush</button>
+                </div>
+                <div class="game-actions">
+                    <button class="game-toggle"><svg class="ico-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8Z" fill="currentColor"/></svg><svg class="ico-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg><span>Start game</span></button>
+                    <button class="game-reset" aria-label="Restart game" title="Restart game"><svg class="ico-reset" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg></button>
+                </div>
+            </div>
+            <div class="game-help" id="snake-help">
+                <p><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> or <kbd>WASD</kbd> to move</p>
+                <p><kbd>Space</kbd> to play or pause</p>
+                <div class="touch-pad" role="group" aria-label="Steer the snake">
+                    <button data-dir="left" aria-label="Left"><svg class="ico-up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+                    <button data-dir="up" aria-label="Up"><svg class="ico-up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+                    <button data-dir="down" aria-label="Down"><svg class="ico-up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+                    <button data-dir="right" aria-label="Right"><svg class="ico-up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+                </div>
+                <small>Swipe on the board or tap the arrows to move.</small>
+            </div>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <small>© <span class="copyright-year">2026</span> <strong>Mai Sơn Việt</strong> <span class="rights">All rights reserved.</span></small>
+    </footer>
+    <script src="../../nav/nav.js?v=20261218-5"></script>
+    <script type="module" src="../../nav/router.js?v=4"></script>
+    <script src="../../data/music.js"></script>
+    <script src="../../js/music-cloud.js"></script>
+    <script src="../../js/podcast.js?v=5"></script>
+</body>
+
+</html>

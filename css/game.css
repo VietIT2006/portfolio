@@ -1,0 +1,205 @@
+.snake-game {
+    --mint: #77f4d5;
+    display: grid;
+    align-content: center;
+    width: min(93%, 1080px, max(850px, 125svh + 20px));
+    margin: auto;
+    padding-top: calc(var(--bar) + clamp(16px, 4svh, 54px));
+}
+.game-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(270px, 25vw, 320px);
+    grid-template-areas: "board title" "board score" "board actions" "board help";
+    gap: 18px clamp(26px, 4vw, 60px);
+    align-items: center;
+    padding: clamp(16px, 2vw, 26px) clamp(24px, 3.4vw, 48px) clamp(16px, 2vw, 26px) clamp(16px, 2vw, 26px);
+    border: 1px solid #87b9df40;
+    border-radius: 28px;
+    background: radial-gradient(ellipse at 6% 100%, #0f3852a8, transparent 75%), #0b182bf5;
+    box-shadow: 0 22px 60px #0005, inset 0 1px #a5deff13;
+}
+.game-shell svg { width: 1.2em; height: 1.2em; flex: none; }
+.game-title { grid-area: title; align-self: end; }
+.game-title p:first-child {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font: bold 13px Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--accent);
+}
+.game-title svg { width: 23px; height: 23px; }
+.game-title h1 {
+    font-size: clamp(40px, 3.85vw, 55px);
+    letter-spacing: -.058em;
+    line-height: 1.1;
+    margin: 8px 0 12px;
+}
+.game-title h1 span { color: var(--mint); }
+.instructions { color: #c2cfe2; font-size: 16px; line-height: 1.55; text-wrap: balance; }
+.game-scores {
+    grid-area: score;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-block: 15px;
+    border-block: 1px solid #b1d8ff24;
+}
+.game-scores > div + div { padding-left: 24%; border-left: 1px solid #b1d8ff24; }
+.game-scores span {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    color: #d0dbee;
+    font: 600 13px/1.2 Consolas, monospace;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+.ico-apple { color: #ff7973; }
+.ico-trophy { color: #ffd076; }
+.game-scores strong { display: block; margin-top: 4px; font: 700 34px/1.05 Consolas, monospace; }
+.rink {
+    grid-area: board;
+    position: relative;
+    width: 100%;
+    border-radius: 16px;
+    background: #082035 url("../assets/snake-rink.svg") center / cover;
+    box-shadow: 0 0 0 1px #77c6db66, inset 0 0 25px #010d1db3, 0 5px 20px #0005;
+    overflow: hidden;
+    isolation: isolate;
+}
+.rink canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: pointer;
+    outline-offset: -4px;
+}
+[data-state="running"] canvas { cursor: default; }
+.game-notice:not([hidden]) {
+    display: grid;
+    place-content: center;
+    gap: 8px;
+    position: absolute;
+    inset: 0;
+    text-align: center;
+    background: #041121bb;
+    pointer-events: none;
+}
+.game-notice strong { letter-spacing: -.04em; font-size: clamp(28px, 4vw, 48px); }
+.game-notice span { color: var(--mint); font-size: 16px; }
+.game-controls { grid-area: actions; display: grid; gap: 15px; }
+.game-speed, .game-actions, .touch-pad { display: flex; gap: 10px; }
+.game-shell button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #dae7fb;
+    background: #162942;
+    border: 1px solid #96c3ee33;
+    border-radius: 12px;
+    font-weight: 600;
+    touch-action: manipulation;
+    transition: transform .15s, background .15s;
+}
+.game-shell button:enabled:hover { border-color: #bceafc88; background: #26425e; }
+.game-shell button:enabled:active { transform: scale(.96); }
+.game-speed { padding: 4px; border-radius: 12px; background: #060f1f; gap: 3px; }
+.game-speed button {
+    flex: 1; padding: 9px 0; font-size: 14px; border-radius: 9px;
+    border-color: transparent; background: transparent; color: #afc0d6;
+}
+.game-speed button[aria-pressed="true"] { background: #19384a; color: var(--mint); }
+.game-speed button:disabled { cursor: default; }
+.game-actions button { min-height: 50px; font-size: 17px; }
+.game-actions .game-toggle { flex: 1; color: #211304; background: var(--accent); border: 0; }
+.game-actions .game-toggle:hover { background: #ffaf70; }
+.game-reset { width: 52px; }
+[data-state="running"] .ico-play, .snake-game:not([data-state="running"]) .ico-pause { display: none; }
+.game-help { grid-area: help; align-self: start; color: #adbed6; font-size: 14px; }
+.game-help p { display: flex; gap: 5px; align-items: center; }
+.game-help p + p { margin-top: 8px; }
+.game-help kbd {
+    min-width: 23px;
+    text-align: center;
+    padding: 3px 5px;
+    color: #dceafe;
+    font: 13px/1.15 Consolas, monospace;
+    border-radius: 5px;
+    border: 1px solid #a1bfe040;
+    border-bottom-width: 2px;
+    background: #162740;
+}
+.touch-pad, .game-help small { display: none; }
+.touch-pad button { flex: 1; height: 44px; font-size: 18px; }
+[data-dir="left"] svg { transform: rotate(-90deg); }
+[data-dir="right"] svg { transform: rotate(90deg); }
+[data-dir="down"] svg { transform: rotate(180deg); }
+@media (pointer: coarse), (max-width: 800px) {
+    .touch-pad { display: flex; }
+    .game-help p { display: none; }
+    .game-help small { display: block; text-align: center; margin-top: 8px; font-size: 12px; }
+}
+@media (max-width: 800px) {
+    .snake-game { width: min(95%, 530px); padding-top: calc(var(--bar) + 14px); }
+    .game-shell {
+        grid-template-areas: "title score" "board board" "actions actions" "help help";
+        grid-template-columns: 1fr auto;
+        gap: 14px 6px;
+        border-radius: 20px;
+        padding: 16px 12px;
+    }
+    .game-title h1 { font-size: clamp(23px, 6.5vw, 34px); margin: 3px 0 0; }
+    .game-title p:first-child { font-size: 10px; gap: 6px; }
+    .game-title svg { width: 18px; height: 18px; }
+    .instructions { display: none; }
+    .game-scores { padding: 0; gap: 10px; border-block: 0; grid-template-columns: auto auto; }
+    .game-scores > div + div { padding-left: 10px; }
+    .game-scores strong { font-size: clamp(19px, 5vw, 26px); }
+    .game-scores span { font-size: 10px; gap: 4px; }
+    .game-controls { gap: 10px; }
+    .game-actions button { min-height: 44px; font-size: 16px; }
+    .rink { border-radius: 10px; }
+}
+@media (max-height: 760px) {
+    .game-shell { row-gap: 10px; }
+    .game-scores { padding-block: 9px; }
+    .game-title h1 { margin-block: 4px; }
+    .game-controls { gap: 9px; }
+}
+@media (max-width: 800px) and (max-height: 760px) {
+    .game-scores { padding: 0; }
+    .game-help small { display: none; }
+    .game-shell { padding-block: 10px; }
+    .game-speed button { padding-block: 6px; }
+    .snake-game { padding-top: calc(var(--bar) + 8px); }
+}
+
+/* A sticky player would cover the controls on short screens. */
+body:has(.snake-game) .podcast:not(.is-mini) {
+    position: relative;
+    bottom: auto;
+    margin-bottom: 12px;
+}
+@media (max-height: 600px) and (orientation: landscape) {
+    .snake-game { padding-top: calc(var(--bar) + 8px); width: 97%; }
+    .game-shell {
+        grid-template-areas: "board title" "board score" "board actions" "board help";
+        grid-template-columns: minmax(0,1fr) minmax(192px,32%);
+        padding: 10px; gap: 6px 14px;
+    }
+    .game-title p, .game-help small, .game-help p { display: none !important; }
+    .game-title h1 { font-size: 25px; margin: 0; }
+    .game-scores { padding-block: 4px; grid-template-columns: 1fr 1fr; }
+    .game-scores strong { font-size: 18px; }
+    .game-speed button { padding: 6px 0; font-size: 12px; }
+    .game-actions button, .touch-pad button { min-height: 36px; height: 36px; font-size: 14px; }
+    .game-controls { gap: 5px; }
+    .touch-pad { display: flex; gap: 4px; }
+    .rink { max-width: max(270px, 125svh - 195px); margin: auto; }
+}

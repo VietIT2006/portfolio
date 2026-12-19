@@ -4,8 +4,9 @@ import portfolio from '../js/portfolio.js?v=20261218-7';
 import blog from '../js/blog.js?v=20261218-5';
 import stats from '../js/stats.js?v=1';
 import { recordView } from '../js/community.js?v=1';
+import game from '../js/game.js?v=1';
 
-const init = {home, about, portfolio, blog, stats};
+const init = {home, about, portfolio, blog, stats, game};
 const root = new URL('../', import.meta.url);
 const routes = new Map([[root.pathname, 'home']]);
 for (const name of Object.keys(init)) {
@@ -128,6 +129,7 @@ let navigation = 0;
 async function navigate(url, backEntry) {
     const id = ++navigation;
     positions.set(entry, scrollY);
+    current.content.dispatchEvent(new Event('pageleave'));
     try {
         const [next] = await Promise.all([getPage(url), window.curtains.close()]);
         if (id !== navigation) return;

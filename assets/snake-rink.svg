@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="640" viewBox="0 0 800 640">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0c1c38"/><stop offset=".49" stop-color="#113553"/><stop offset="1" stop-color="#123d54"/>
+    </linearGradient>
+    <linearGradient id="lights" x2=".18" y2="1">
+      <stop stop-color="#27cece" stop-opacity="0"/><stop offset=".6" stop-color="#3ed4b9" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#7debc8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="shade">
+      <stop offset=".35" stop-color="#001029" stop-opacity="0"/><stop offset="1" stop-color="#030e22" stop-opacity=".36"/>
+    </radialGradient>
+    <pattern id="tiles" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path fill="#8cbada" opacity=".038" d="M0 0h40v40H0zM40 40h40v40H40z"/>
+      <path stroke="#acdfff" opacity=".09" fill="none" d="M0 .5H80M0 40.5H80M.5 0V80M40.5 0V80"/>
+      <path fill="#addef9" opacity=".25" d="M39 39h2v2h-2z"/>
+    </pattern>
+    <path id="pine" d="M0 0l-10 23 6-3-13 21 9-3-16 25 12-5-17 24 26-5v11h6V77l26 5-17-24 12 5L8 38l9 3L4 20l6 3Z"/>
+    <g id="grove">
+      <use xlink:href="#pine" transform="translate(0 8) scale(.8 1.12)"/>
+      <use xlink:href="#pine" transform="translate(27 32) scale(.69 .93)"/>
+      <use xlink:href="#pine" transform="translate(45 17) scale(.84 1.2)"/>
+      <use xlink:href="#pine" transform="translate(78 44) scale(.55 .88)"/>
+      <use xlink:href="#pine" transform="translate(95) scale(.8 1.35)"/>
+      <use xlink:href="#pine" transform="translate(128 29) scale(.75 1.08)"/>
+    </g>
+    <path id="star" d="M0-7 1.5-1.5 6 0 1.5 1.5 0 7-1.5 1.5-6 0-1.5-1.5Z"/>
+    <g id="corner" stroke="#99f1eb" fill="none" stroke-width="2">
+      <path d="M9 42V23Q9 9 23 9H42"/><path d="M17 21l4-4 4 4-4 4Z"/>
+    </g>
+  </defs>
+  <rect width="800" height="640" fill="url(#sky)"/>
+  <path d="M0 0H800V93C635 234 497 38 350 146S52 245 0 226Z" fill="url(#lights)"/>
+  <path d="M0 0H800V50C692 202 555 153 403 191S112 319 0 218Z" fill="url(#lights)"/>
+  <g fill="#c4f6ff" opacity=".54">
+    <use xlink:href="#star" x="136" y="134"/><use xlink:href="#star" x="417" y="73"/>
+    <use xlink:href="#star" x="681" y="177"/><use xlink:href="#star" x="552" y="449"/>
+    <use xlink:href="#star" x="99" y="410"/>
+    <circle cx="189" cy="67" r="2"/><circle cx="363" cy="132" r="1.6"/><circle cx="45" cy="254" r="1.7"/>
+    <circle cx="606" cy="91" r="2.1"/><circle cx="744" cy="328" r="1.5"/><circle cx="485" cy="397" r="1.8"/>
+    <circle cx="245" cy="424" r="1.7"/><circle cx="735" cy="69" r="2"/><circle cx="546" cy="194" r="1.4"/>
+  </g>
+  <path fill="#24526d" d="M0 417 55 447 123 422 197 478 284 503 344 475 375 491 464 454 504 471 628 390 693 436 723 416 800 461V640H0Z"/>
+  <path fill="#52829c" d="M561 434 628 390 693 436 643 417 634 426 627 413 603 431 609 415ZM59 446 123 422 182 467 133 442 129 451 119 437 98 451 104 437Z"/>
+  <path fill="#173b57" d="M0 455 102 497 200 470 305 538 451 492 494 508 573 471 664 494 800 427V640H0Z"/>
+  <path fill="#0a2742" d="M0 506 136 529 297 567 492 546 800 481V640H0Z"/>
+  <g fill="#112f46">
+    <use xlink:href="#grove" x="-18" y="465"/><use xlink:href="#grove" x="110" y="506"/>
+    <use xlink:href="#grove" x="222" y="532"/><use xlink:href="#grove" x="369" y="522"/>
+    <use xlink:href="#grove" x="510" y="495"/><use xlink:href="#grove" x="643" y="472"/>
+  </g>
+  <g fill="#071e35">
+    <use xlink:href="#grove" transform="translate(-10 476) scale(1.9 2.2)"/>
+    <use xlink:href="#grove" transform="translate(196 557) scale(1.6 1.5)"/>
+    <use xlink:href="#grove" transform="translate(390 569) scale(1.45 1.25)"/>
+    <use xlink:href="#grove" transform="translate(565 516) scale(1.3 1.9)"/>
+    <use xlink:href="#grove" transform="translate(704 467) scale(1.6 2.6)"/>
+  </g>
+  <rect width="800" height="640" fill="url(#shade)"/>
+  <rect width="800" height="640" fill="url(#tiles)"/>
+  <g opacity=".71">
+    <use xlink:href="#corner"/><use xlink:href="#corner" transform="translate(800) scale(-1 1)"/>
+    <use xlink:href="#corner" transform="translate(0 640) scale(1 -1)"/>
+    <use xlink:href="#corner" transform="translate(800 640) scale(-1)"/>
+  </g>
+</svg>
