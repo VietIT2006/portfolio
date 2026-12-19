@@ -47,6 +47,20 @@ button { cursor: pointer; }
     user-select: none;
     pointer-events: none;
 }
+.curtain-preview-stop {
+    position: fixed;
+    z-index: 21;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffe0ad;
+    background: #07132cf5;
+    border: 1px solid #d6a462;
+    border-radius: 22px;
+    padding: 9px 18px;
+    white-space: nowrap;
+    font-size: 14px;
+}
 .winter-loader[data-phase="idle"] { visibility: hidden; }
 .winter-loader[data-phase="closed"] { cursor: pointer; }
 .winter-loader:is([data-phase="closed"], [data-phase="closing"], [data-phase="waiting"]) { pointer-events: auto; }
@@ -54,10 +68,24 @@ button { cursor: pointer; }
     position: absolute;
     inset: 0 auto 0 0;
     width: calc(50% + 1px);
-    background: #09172d url("curtain.svg") center / 100% 100% no-repeat;
     transform-origin: left center;
     transform: translate3d(-62%, 0, 0) scaleX(.6);
 }
+.curtain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #09172d url("curtain.svg") center / 100% 100% no-repeat;
+}
+.curtain-fabric {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.use-fabric .curtain-fabric { display: block; }
+.use-fabric .curtain { display: none; }
 .curtain-right { left: 100%; transform: translate3d(62%, 0, 0) scaleX(-.6); }
 .curtain-active .curtain { will-change: transform; }
 .winter-loader:is([data-phase="closed"], [data-phase="closing"], [data-phase="waiting"]) .curtain {
@@ -66,9 +94,19 @@ button { cursor: pointer; }
 .winter-loader:is([data-phase="closed"], [data-phase="closing"], [data-phase="waiting"]) .curtain-right {
     transform: translate3d(0, 0, 0) scaleX(-1);
 }
-[data-phase="closing"] .curtain { transition: transform 300ms cubic-bezier(.38, 0, .22, 1); }
-[data-phase="opening"] .curtain { transition: transform 450ms cubic-bezier(.25, .1, .18, 1); }
-.first-visit[data-phase="opening"] .curtain { transition-duration: 580ms; }
+/* Let the hem lag behind the rail on devices without accelerated WebGL. */
+[data-phase="closing"] .curtain { transition: transform var(--travel) cubic-bezier(.38, 0, .22, 1); }
+[data-phase="opening"] .curtain { transition: transform var(--travel) cubic-bezier(.25, .1, .18, 1); }
+[data-phase="opening"] .curtain::before { animation: drape-open var(--travel) ease-in-out; }
+[data-phase="closing"] .curtain::before { animation: drape-close var(--travel) ease-in-out; }
+@keyframes drape-open {
+    38% { transform: skewX(9deg); }
+    74% { transform: skewX(3deg); }
+}
+@keyframes drape-close {
+    40% { transform: skewX(-8deg); }
+    78% { transform: skewX(1deg); }
+}
 .winter-seal {
     display: none;
     position: relative;

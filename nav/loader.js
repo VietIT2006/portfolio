@@ -32,11 +32,13 @@
 
     const left = loader.firstElementChild;
     const start = performance.now();
+    let preview = enabled() && new URLSearchParams(location.search).get('preview') === 'curtain';
 
     let phase;
     let timer;
     let finishClose;
     let revealFrame;
+    let fabricFrame;
     function afterPaint(callback) {
         revealFrame = requestAnimationFrame(() => {
             revealFrame = requestAnimationFrame(callback);
@@ -45,6 +47,8 @@
 
     function setPhase(next) {
         clearTimeout(timer);
+        cancelAnimationFrame(fabricFrame);
+        loader.classList.remove('use-fabric');
         phase = next;
         loader.dataset.phase = next;
         root.classList.toggle('curtain-active', next !== 'idle');
@@ -60,11 +64,33 @@
         }
     }
 
+    function animate(opening) {
+        const reversing = loader.classList.contains('use-fabric');
+        const openingTime = loader.classList.contains('first-visit') ? 720 : 540;
+        const duration = (opening ? openingTime : 400) * (preview ? 4 : 1);
+        const fabric = window.curtains.fabric;
+        loader.style.setProperty('--travel', duration + 'ms');
+        setPhase(opening ? 'opening' : 'closing');
+        timer = setTimeout(complete, duration + 160);
+        if (!fabric) return;
+
+        fabric.start(opening, reversing);
+        loader.classList.add('use-fabric');
+        const started = performance.now();
+        function frame(now) {
+            if (window.curtains.fabric !== fabric) return;
+            const t = Math.max(0, (now - started) / duration);
+            if (t >= 1) return complete();
+            fabric.draw(t, opening);
+            fabricFrame = requestAnimationFrame(frame);
+        }
+        frame(started);
+    }
+
     function open() {
         if (phase !== 'closed' && phase !== 'waiting') return;
         if (!enabled()) return setPhase('idle');
-        setPhase('opening');
-        timer = setTimeout(complete, 800);
+        animate(true);
     }
 
     // The router starts fetching and closing together. Reuse an in-flight
@@ -78,8 +104,7 @@
             loader.classList.remove('first-visit');
             if (phase === 'closed') return setPhase('waiting');
             closing = new Promise(resolve => { finishClose = resolve; });
-            setPhase('closing');
-            timer = setTimeout(complete, 450);
+            animate(false);
             return closing;
         },
         reveal() {
@@ -94,7 +119,8 @@
 
     document.body.prepend(loader);
     loader.addEventListener('transitionend', event => {
-        if (event.target === left && event.propertyName === 'transform') complete();
+        if (!loader.classList.contains('use-fabric') && event.target === left &&
+            event.propertyName === 'transform') complete();
     });
     if (enabled()) {
         if (!internal) loader.classList.add('first-visit');
@@ -103,12 +129,44 @@
         timer = setTimeout(startOpening, internal ? 350 : 800);
         document.addEventListener('DOMContentLoaded', async () => {
             const portrait = document.getElementById('profile-picture');
-            if (portrait?.decode) await portrait.decode().catch(() => {});
+            // Allow the fabric to initialize before the first reveal, bounded
+            // by the startup timeout above on a slow device.
+            await Promise.all([window.curtains.ready, portrait?.decode?.().catch(() => {})]);
             const remaining = internal ? 0 : 240 - (performance.now() - start);
             setTimeout(() => afterPaint(startOpening), Math.max(0, remaining));
         }, {once: true});
     } else {
         setPhase('idle');
+    }
+
+    // Only the explicit preview link repeats the effect. Leave ordinary page
+    // transitions and the visitor's motion preference untouched.
+    if (preview) {
+        const stop = document.createElement('button');
+        stop.className = 'curtain-preview-stop';
+        stop.textContent = 'Dừng xem chậm ×';
+        document.body.append(stop);
+        const loop = setInterval(async () => {
+            if (document.hidden || phase !== 'idle') return;
+            await window.curtains.close();
+            if (preview) window.curtains.reveal();
+        }, 5200);
+        function exitPreview() {
+            if (!preview) return;
+            preview = false;
+            clearInterval(loop);
+            window.curtains.cancel();
+            stop.remove();
+            const url = new URL(location.href);
+            url.searchParams.delete('preview');
+            history.replaceState(history.state, '', url);
+            document.removeEventListener('pointerdown', exitPreview, true);
+            document.removeEventListener('keydown', exitPreview, true);
+            stop.removeEventListener('click', exitPreview);
+        }
+        stop.addEventListener('click', exitPreview);
+        document.addEventListener('pointerdown', exitPreview, true);
+        document.addEventListener('keydown', exitPreview, true);
     }
 
     loader.addEventListener('click', () => {
