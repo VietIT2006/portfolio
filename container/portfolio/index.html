@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio | Mai Sơn Việt</title>
-    <link rel="stylesheet" href="../../nav/nav.css?v=20261218-10">
-    <link data-page="portfolio" rel="stylesheet" href="../../css/portfolio.css?v=20261218">
+    <link rel="stylesheet" href="../../nav/nav.css?v=20261218-11">
+    <link data-page="portfolio" rel="stylesheet" href="../../css/portfolio.css?v=20261218-2">
     <link rel="stylesheet" href="../../css/podcast.css?v=7">
 </head>
 
@@ -25,6 +25,7 @@
             <div class="about"><a href="../../container/about/index.html">About</a></div>
             <div class="portfolio"> <a href="../../container/portfolio/index.html">Portfolio</a></div>
             <div class="blog"><a href="../../container/blog/index.html">Blog</a></div>
+            <div class="stats"><a href="../../container/stats/index.html">Stats</a></div>
         </div>
         <div class="github">
             <div id="nav-clock" class="nav-clock"></div>
@@ -57,7 +58,7 @@
                 <form id="review-form">
                     <div class="form-group">
                         <label for="reviewer-name">Your Name <span class="required">*</span></label>
-                        <input type="text" id="reviewer-name" required placeholder="Enter your name">
+                        <input type="text" id="reviewer-name" maxlength="60" required placeholder="Enter your name">
                     </div>
 
                     <div class="form-group">
@@ -78,15 +79,18 @@
 
                     <div class="form-group">
                         <label for="reviewer-comment">Comment</label>
-                        <textarea id="reviewer-comment" rows="4"
+                        <textarea id="reviewer-comment" maxlength="1200" rows="4"
                             placeholder="Share your feedback (optional)..."></textarea>
                     </div>
 
+                    <p class="review-note">Your name, rating and comment will be public. One review per browser per day.</p>
                     <button type="submit" class="submit-btn" id="submit-btn">Submit Review</button>
+                    <p class="review-status" role="status"></p>
                 </form>
 
-                <div aria-live="polite" class="reviews-list" id="reviews-list">
-                </div>
+                <p class="review-summary"></p>
+                <div class="reviews-list" id="reviews-list"></div>
+                <button class="more-reviews" type="button" hidden>Load more</button>
             </section>
         </div>
     </main>
@@ -95,7 +99,7 @@
         <small>© <span class="copyright-year">2026</span> <strong>Mai Sơn Việt</strong> <span class="rights">All rights reserved.</span></small>
     </footer>
     <script src="../../nav/nav.js?v=20261218-5"></script>
-    <script type="module" src="../../nav/router.js?v=1"></script>
+    <script type="module" src="../../nav/router.js?v=2"></script>
     <script src="../../data/music.js"></script>
     <script src="../../js/music-cloud.js"></script>
     <script src="../../js/podcast.js?v=5"></script>

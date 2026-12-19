@@ -1,9 +1,11 @@
 import home from '../js/home.js?v=20261218-5';
 import about from '../js/about.js?v=20261218-5';
-import portfolio from '../js/portfolio.js?v=20261218-5';
+import portfolio from '../js/portfolio.js?v=20261218-6';
 import blog from '../js/blog.js?v=20261218-5';
+import stats from '../js/stats.js?v=1';
+import { recordView } from '../js/community.js?v=1';
 
-const init = {home, about, portfolio, blog};
+const init = {home, about, portfolio, blog, stats};
 const root = new URL('../', import.meta.url);
 const routes = new Map([[root.pathname, 'home']]);
 for (const name of Object.keys(init)) {
@@ -80,6 +82,12 @@ let current = {
     title: document.title
 };
 const initial = current.style.dataset.page;
+// Only count documents and committed navigations, never hover prefetches.
+function trackPage() {
+    if (new URLSearchParams(location.search).get('preview') !== 'curtain') recordView();
+}
+trackPage();
+document.addEventListener('pagechange', trackPage);
 init[initial](current.content);
 
 // One live view per section, including its form controls and event handlers.

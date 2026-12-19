@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stats | Mai Sơn Việt</title>
+    <link rel="stylesheet" href="../../nav/nav.css?v=20261218-11">
+    <link data-page="stats" rel="stylesheet" href="../../css/stats.css?v=1">
+    <link rel="stylesheet" href="../../css/podcast.css?v=7">
+</head>
+
+<body>
+    <script src="../../nav/loader.js?v=20261218-8"></script>
+    <script defer src="../../nav/fabric.js?v=2"></script>
+    <nav>
+        <div class="name">
+            <a id="name-text" href="../../index.html">
+                <img class="icon" src="../../assets/icons/code.svg" alt="">
+                Mai Sơn Việt
+            </a>
+        </div>
+        <div class="nav-link">
+            <div class="home"><a href="../../container/home/index.html">Home</a></div>
+            <div class="about"><a href="../../container/about/index.html">About</a></div>
+            <div class="portfolio"> <a href="../../container/portfolio/index.html">Portfolio</a></div>
+            <div class="blog"><a href="../../container/blog/index.html">Blog</a></div>
+            <div class="stats"><a href="../../container/stats/index.html">Stats</a></div>
+        </div>
+        <div class="github">
+            <div id="nav-clock" class="nav-clock"></div>
+            <button type="button" class="motion-toggle" aria-label="Pause animations"></button>
+            <a href="https://github.com/VietIT2006" aria-label="GitHub">
+                <img class="icon" src="../../assets/icons/github.svg" alt="">
+            </a>
+        </div>
+    </nav>
+    <main class="container">
+        <header class="stats-heading">
+            <div><p class="stats-kicker">PORTFOLIO ACTIVITY</p><h1>Visitor stats</h1></div>
+            <div class="stats-range" role="group" aria-label="Date range">
+                <button data-days="7" aria-pressed="true">7 days</button>
+                <button data-days="30" aria-pressed="false">30 days</button>
+                <button data-days="90" aria-pressed="false">90 days</button>
+            </div>
+        </header>
+        <div class="stats-cards">
+            <div><span>Unique visitors</span><strong data-value="visitors">—</strong><small class="period">Last 7 days</small></div>
+            <div><span>Page views</span><strong data-value="views">—</strong><small class="period">Last 7 days</small></div>
+            <div><span>Total visitors</span><strong data-value="total">—</strong><small>Since tracking began</small></div>
+            <div><span>Average rating</span><strong data-value="average">—</strong><small id="review-count">All reviews</small></div>
+        </div>
+        <section class="traffic" aria-labelledby="traffic-heading">
+            <header><h2 id="traffic-heading">Daily traffic</h2>
+                <div class="metric" role="group" aria-label="Chart metric">
+                    <button data-metric="visitors" aria-pressed="true">Visitors</button>
+                    <button data-metric="views" aria-pressed="false">Views</button>
+                </div>
+            </header>
+            <p id="stats-status" role="status">Loading visitor data…</p>
+            <div class="plot" hidden>
+                <div class="grid-lines" aria-hidden="true"></div>
+                <div class="bars" aria-hidden="true"></div>
+                <input type="range" aria-label="Explore daily counts" min="0" max="6" value="6">
+                <div class="dates" aria-hidden="true"></div>
+            </div>
+            <footer><span>Vietnam time · UTC+7</span><button class="refresh">↻ Refresh</button></footer>
+        </section>
+        <p class="stats-note">Each browser counts once per selected period. A returning visitor can appear on several days. Clearing browser data or switching devices may count as a new visitor.</p>
+    </main>
+    <footer class="site-footer">
+        <small>© <span class="copyright-year">2026</span> <strong>Mai Sơn Việt</strong> <span class="rights">All rights reserved.</span></small>
+    </footer>
+    <script src="../../nav/nav.js?v=20261218-5"></script>
+    <script type="module" src="../../nav/router.js?v=2"></script>
+    <script src="../../data/music.js"></script>
+    <script src="../../js/music-cloud.js"></script>
+    <script src="../../js/podcast.js?v=5"></script>
+</body>
+
+</html>

@@ -1,85 +1,91 @@
+import { rpc, visitorId, onDisplay } from './community.js?v=1';
+
 export default function initPortfolio(content) {
     const form = content.querySelector('#review-form');
-    const reviewsList = content.querySelector('#reviews-list');
+    const list = content.querySelector('#reviews-list');
+    const submit = form.querySelector('#submit-btn');
+    const status = form.querySelector('.review-status');
+    const summary = content.querySelector('.review-summary');
+    const more = content.querySelector('.more-reviews');
+    let cursor = null;
+    let version = 0;
+    let retryAppend = false;
 
-    // Add some initial mock data for demonstration
-    const initialReviews = [
-        { name: "Visitor A", rating: 5, comment: "Clean, modern, and professional portfolio!" },
-        { name: "Visitor B", rating: 4, comment: "" } // Example without comment
-    ];
+    function card(row) {
+        const item = document.createElement('article');
+        item.className = 'review-item surface';
+        item.dataset.id = row.id;
+        item.innerHTML = '<div class="review-header"><span class="review-initial" aria-hidden="true"></span>' +
+            '<div><strong class="reviewer-name"></strong><div class="review-stars"></div></div>' +
+            '<time></time></div><p class="review-comment"></p>';
+        item.querySelector('.review-initial').textContent = Array.from(row.name)[0].toUpperCase();
+        item.querySelector('.reviewer-name').textContent = row.name;
+        const stars = item.querySelector('.review-stars');
+        stars.textContent = '★'.repeat(row.rating) + '☆'.repeat(5 - row.rating);
+        stars.setAttribute('aria-label', row.rating + ' out of 5 stars');
+        const time = item.querySelector('time');
+        time.dateTime = row.created_at;
+        time.textContent = new Date(row.created_at).toLocaleDateString('en-GB', {
+            day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh'
+        });
+        item.querySelector('.review-comment').textContent = row.comment;
+        return item;
+    }
 
-    initialReviews.forEach(rev => createReviewElement(rev.name, rev.rating, rev.comment));
+    async function load(append = false) {
+        const request = ++version;
+        retryAppend = append;
+        more.disabled = true;
+        if (!list.children.length) summary.textContent = 'Loading reviews…';
+        try {
+            const rows = await rpc('portfolio_reviews', {p_before: append ? cursor : null});
+            if (request !== version) return;
+            if (!append) list.replaceChildren();
+            list.append(...rows.map(card));
+            cursor = rows.at(-1)?.id ?? null;
+            more.hidden = rows.length < 20;
+            retryAppend = true;
+            more.textContent = 'Load more';
+            summary.textContent = list.children.length ? 'Recent reviews' : 'Be the first to leave a review.';
+        } catch {
+            if (request !== version) return;
+            summary.textContent = 'Could not load reviews.';
+            more.hidden = false;
+            more.textContent = 'Try again';
+        } finally {
+            if (request === version) more.disabled = false;
+        }
+    }
+    more.addEventListener('click', () => load(retryAppend));
+    onDisplay(content, () => load());
 
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const nameInput = content.querySelector('#reviewer-name').value.trim();
-        const commentInput = content.querySelector('#reviewer-comment').value.trim();
-        const ratingInput = content.querySelector('input[name="rating"]:checked');
-
-        if (!nameInput) {
-            alert('Please enter your name.');
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (submit.disabled) return;
+        const name = form.querySelector('#reviewer-name').value.trim();
+        const rating = Number(new FormData(form).get('rating'));
+        const comment = form.querySelector('#reviewer-comment').value.trim();
+        if (!name || !rating) {
+            status.textContent = 'Please enter your name and select a star rating.';
             return;
         }
-
-        if (!ratingInput) {
-            alert('Please select a star rating.');
-            return;
+        submit.disabled = true;
+        status.textContent = 'Saving…';
+        try {
+            const [row] = await rpc('portfolio_review_add', {
+                p_visitor: visitorId(), p_name: name, p_rating: rating, p_comment: comment
+            });
+            if (!list.querySelector('[data-id="' + row.id + '"]')) list.prepend(card(row));
+            summary.textContent = 'Recent reviews';
+            status.textContent = 'Thank you! Your review has been published.';
+            form.reset();
+            await load();
+        } catch (error) {
+            status.textContent = error.code === '23505'
+                ? 'You already posted a review today. Please try again tomorrow.'
+                : 'Could not confirm your review. Check the list before retrying.';
+        } finally {
+            submit.disabled = false;
         }
-
-        const rating = parseInt(ratingInput.value, 10);
-
-        // Add the review
-        createReviewElement(nameInput, rating, commentInput, true);
-
-        // Reset form to default state
-        form.reset();
-
-        // Uncheck stars manually for safety
-        content.querySelectorAll('input[name="rating"]').forEach(el => el.checked = false);
     });
-
-    function createReviewElement(name, rating, comment, prepend = false) {
-        const reviewEl = document.createElement('div');
-        reviewEl.className = 'review-item surface';
-
-        // Create solid stars for the rating, empty stats for the rest
-        const starsHtml = '★'.repeat(rating) + '☆'.repeat(5 - rating);
-
-        // Choose a random avatar (images are img1.jpg to img5.jpg)
-        const randomAvatarIndex = Math.floor(Math.random() * 5) + 1;
-        const avatarSrc = new URL(`../imgForuser/img${randomAvatarIndex}.jpg`, import.meta.url).href;
-
-        let html = `
-            <div class="review-header">
-                <img src="${avatarSrc}" alt="Avatar" class="reviewer-avatar">
-                <div class="reviewer-info">
-                    <span class="reviewer-name">${escapeHtml(name)}</span>
-                    <span class="review-stars">${starsHtml}</span>
-                </div>
-            </div>
-        `;
-
-        // If comment is provided, display it. Otherwise only name and stars are shown.
-        if (comment) {
-            html += `<div class="review-comment">${escapeHtml(comment)}</div>`;
-        }
-
-        reviewEl.innerHTML = html;
-
-        if (prepend) {
-            reviewsList.prepend(reviewEl);
-        } else {
-            reviewsList.appendChild(reviewEl);
-        }
-    }
-
-    function escapeHtml(unsafe) {
-        return (unsafe || '')
-             .replace(/&/g, "&amp;")
-             .replace(/</g, "&lt;")
-             .replace(/>/g, "&gt;")
-             .replace(/"/g, "&quot;")
-             .replace(/'/g, "&#039;");
-    }
 }
